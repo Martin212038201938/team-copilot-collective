@@ -501,7 +501,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/microsoft-copilot-lizenzen",
     badge: "Lizenzierung",
     icon: "📋",
-    lastUpdated: "1. Nov. 2026",
+    lastUpdated: "1. Dez. 2026",
     publishDate: "2026-01-15",
     publishTime: "09:00"
   },

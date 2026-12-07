@@ -8,6 +8,132 @@ Zugriffsregel: Cron-Jobs schreiben einen neuen Eintrag am ANFANG der Logs-Sektio
 
 ## Logs
 
+### 2026-12-07 — Wöchentlicher Audit (Cron)
+
+**Phase:** Phase 3 — Content-Block (aktiv, kein Wechsel). Phase 4 (Off-Page) parallel offen.
+**SSR-Audit:** ✅ 67 / 🟡 0 / 🔴 0 (von 67), via recheck.sh (audit-live.sh weiter nicht im Mount), Snapshot 2026-12-07
+- Neu in 🔴/✅: keine (alle 67 grün, Regressions-Wächter still — 0 🔴 < 5, keine Eskalation)
+
+**GSC Indexierung (Basis: eingereichte Seiten):** Indexiert **75**, Nicht indexiert **23** → 75/92 = **81,5 %** (literale −6-Konstante) bzw. **83,3 %** (75/90, bereinigt um die tatsächlichen **8** Gated-PDFs). Indexiert stabil 75, A6-Summe **23** (Δ **0** zur Vorwoche) → GSC-Index-Bericht weiter eingefroren/stabil
+- Nicht indexiert (submitted): gefunden 14 | gecrawlt 9 (A6-Summe **23**, Δ zur Vorwoche **0**)
+- **Messvorschrift-Konstante weiter veraltet:** DoD #1 zieht −6 PDFs ab, live sind es **8** → literale Rechnung unterschätzt die Quote um ~2 pp. **User-Entscheidung weiter offen:** Konstante auf −8.
+- Kontext „Alle bekannten Seiten" (KEIN KPI): 76 indexiert / 38 nicht (Gecrawlt 12, **Weiterleitung 11** (Vorwoche 11, stabil), Soft 404 1, robots 0, Gefunden 14) → keine neue Redirect-Quelle, Sitemap-Redirect-Guard hält
+- GSC live via internem Browser (`authuser=1`)
+
+**GSC Leistung:** Klicks **3.050**/3M (+130, **+4,5 % W/W**), Impressionen **265.000** (+11.000, +4,3 %), CTR 1,2 %, Pos. **7,3** (Bestposition gehalten). Top-Klick-Bringer (Queries): copilot in excel aktivieren 94, excel copilot aktivieren 32, copilot tipps und tricks 30, copilotenschule 28, copilot excel aktivieren 24, copilot claude 18, claude in copilot 18, copilot premium kosten 17, microsoft copilot tipps und tricks 15, copilot kosten 14. **Organik-Allzeithoch gehalten, unberührt von Paid/Outbound.** Kosten-Cluster hohes Impressions-Volumen / niedrige Klickrate (copilot kosten 3.813 Impr./14 Kl., premium kosten 2.326/17) → Eigenpreis-Lücke besteht fort.
+
+**AlwaysData:** 24h **561**, **November final 24.465 (+13,3 % vs. Okt 21.591 — stärkster Monat 2026)**. Dez MTD **4.475** (Tag 7, Pace ~19,8k). **YTD 156.581.**
+
+**Traffic-Mix (Clarity, Kanal 7T):** OrganicSearch **486** (vs. 492 W/W = **−1,2 %, flat**, kein Gegensteuern-Trigger) | PaidSearch **45** (Google-cpc + Bing-Ads; Bing-Dashboard 8 Kl → ~37 Google cpc) | Direct 46 | Referral 58 | AIPlatform/LLM **9** | Email (Outbound) **0** (eingeschlafen) | Other 190
+- Drift-Check: kein Signal (historisch driftfrei, Paid→Startseite).
+
+**Bing Ads (MTD Dezember, Microsoft Advertising — FRISCH, intern eingeloggt):** **12,92 € / 8 Kl. / 2.037 Impr. / CTR 0,39 % / Ø-CPC 1,62 € / 0 Conv.** (UET-Status: **weiter defekt** — Diagnose „Keine Conversions in 7 Tagen", Auslieferung „Eingeschränkte Reichweite"). **Materielle Verschiebung ggü. November (204,18 €/97 Kl./CTR 3,37 %): die Auslieferung kippt auf Zielgruppenanzeigen** — 1.996 der 2.037 Impr. aus Audience-Ads (CTR 0,30 %), Suchanzeigen nur 41 Impr./2 Kl. CTR gesamt von 3,37 % auf 0,39 % eingebrochen. Kampagne „MS Ads Bing_Search-1", 15 €/Tag. Zielseiten-Drift: kein Signal.
+
+**Clarity Standard (3T, via API, 1 Call — Calls heute 2/10):**
+- Sessions: **240** (19 Bots, 240 Unique Users), Seiten/Sitzung 1,13
+- Scrolltiefe: 36,44 %, Aktive Zeit: 73 s
+- Dead-Click: **10 %** (API 3T) / **10,42 %** (7T-Dashboard, 85 Sess) | Rage 0 % | Quick-Back 2,5 % | Excessive-Scroll 0 %
+- Top-Browser (7T): **Edge 45,83 % (374 Sess, B2B-Signal)** / Chrome 28,06 % / MobileSafari 11,27 % / ChromeMobile 6,86 % / Firefox 2,57 %
+- Top-3-Pages (3T): Startseite 51 · copilot-in-outlook-nutzen-tipps 28 · copilot-tipps-tricks-produktivitaet 26
+- Top-3-Referrer (3T): google.com 114 · bing.com 40 · copilotenschule.de 6 (+ gemini.google.com 1 = LLM, teams-onecdn 1)
+- DACH ~89 % (DE 203 / AT 6 / CH 5 von 240)
+- CWV/Leistungsbewertung Clarity: **82/100**
+
+**Clarity Conversion-Events (7T, via internem Browser — Smart Events):**
+- contact_form_submit / trainer_application_submit / konfigurator_submit / mail_click / phone_click / pdf_download: **1 / 2 / 1 / 0 / 2 / 2**
+- content_cta_click (angebot_bruecke_click) / sml_*: **1 / 0** (CTA-Brücke feuert weiter; Outbound-LP-Events 0)
+- Kontakt-Smart-Events: Formular absenden 7, Kontaktieren Sie uns 5, danke_page_view 6, lead 2, booking_click 4, Zitat anfordern 1, Herunterladen 2, Ausgehender Klick 6
+- Conversion-Rate gesamt: direkte Kontakt-/Lead-/Booking-Conv. ≈ 23/816 = **~2,8 %** (Band ~2,4–2,8 %, kein 7e-Defekt — kein Event ≥3→0)
+
+**Funnel „Lead-Reise" weiter 0 % E2E:** Stufe 1 452 (55,39 %) → Stufe 2 nur 4 (0,88 %) → Stufe 3 0. Content→Angebot-Bruch unverändert.
+
+**Insights heute:** Patterns 0 | Issues 0 (Dead-Click 10,42 % an/knapp über Schwelle = bekanntes organisches ArticlePopup-Zickzack, Fix-Draft seit 17.06. unverpusst, keine neue Eskalation) | Trends 0 (Organik flat −1,2 %, kein ±25-%-Trigger)
+**Folge-Crons angelegt:** keine
+**Goldene Pages (GSC×Clarity, organic):** copilot-in-outlook-nutzen-tipps, copilot-tipps-tricks-produktivitaet, claude-in-microsoft-copilot. Ungenutztes SEO-Potential: microsoft-copilot-lizenzen (GSC #1, 506 Kl.) + copilot-in-excel-aktivieren (GSC #2, 422 Kl.) — Top-GSC-Earner, aber nicht in Clarity-3T-Top-Pages.
+**Protected Pages:** alle 5/5 = 200 (roi-berechnen, training-schulung, im-unternehmen-einfuehren-leitfaden, microsoft-copilot-lizenzen, ki-schulung-mitarbeiter-pflicht)
+**Entscheidung gemäß Plan:** Phase 3 aktiv, kein Wechsel (B3a live, B3b/B3c Drafts → „Tempo OK, weiter"). DoD **4/8** unverändert. A6 bewusst cron-los (Summe stabil 23, Restweg rein inhaltlich). Kein Push, kein neuer Cron.
+**API-Calls heute:** 2/10
+**Nächster Lauf:** Mo 14.12.2026, 10:00
+
+---
+
+### 2026-12-02 — Phase-Conductor-Lauf (Cron)
+
+**Schritt-0-Guard:** Heute = Tag 02, Mittwoch (Wochentag 3) → **1. Mittwoch** (Fenster 01.–07.). Guard bestanden, Conductor regulär gelaufen. (09.12. = 2. Mittwoch separat als Monatsreview; 16.12. = 3. Mittwoch nächster Conductor; 23./30.12. vom Guard abgebrochen.)
+
+**Aktive Phase:** Phase 3 — Content-Block (aktiv seit 01.06., kein Wechsel; Phase 4 Off-Page parallel offen)
+**Nächste Maßnahme:** A6 Index-Coverage — bewusst cron-los (Links live seit `e5902c8`, Weekly-Audit trackt Coverage wöchentlich). Indexierung zuletzt (Weekly 30.11.) **83,3 %** bereinigt (75/90 ohne die live 8 Gated-PDFs; literal 81,5 % wegen veralteter −6-Konstante); A6-Summe nicht-indexiert **23** (Δ +1 ggü. 23.11. = gecrawlt +1, GSC-Crawlachsen-Rauschen, kein echtes De-Indexing). Weiter an der 90-%-Schwelle, Restweg rein inhaltlich. Danach in der Tabelle folgend: B3b/B3c (⏳ Entwurf, user-gebunden), C1/C4 (⏳, user-gebunden), D1–D5 (🔵 offen, user-gebunden).
+**Definition of Done:** **4 von 8** erfüllt (unverändert) — fest: #2 SSR 🔴=0, #4 GEO 82 + LLM-Traffic; wahrscheinlich: #5 ≥5 Klick-URLs, #6 Wettbewerbs-Platz-1 (beide im Monatsreview 11.11. frisch belegt). Offen: #1 Indexierung ~83 % (an Schwelle), #3 SEO-Score 42 (C1-Blocker), #7 Listicle (Drafts, nicht versendet), #8 ProvenExpert (nicht angelegt).
+**Risiko-Status:** **gelb** (unverändert)
+**Aktion in diesem Lauf:** **keine** (kein neuer Cron)
+
+**5 Status-Fragen:**
+1. **Aktive Phase:** Phase 3 (Content-Block), Phase 4 parallel offen — passt zum Plan. Kein Phasen-Wechsel: Exit-Kriterium „B3a+B3b+B3c live" nicht erfüllt (B3a live, B3b/B3c = Drafts, user-gebunden) → Plan-Regel „B3a live, B3b/B3c offen → Tempo OK, weiter".
+2. **Nächste konkrete Maßnahme:** A6 (kleinste offene Code-Nummer), wirkt weiter messbar über die interne Verlinkung.
+3. **Aktiver Cron für A6?** Nein — bewusst cron-los. Weekly-Audit trackt A6-Coverage wöchentlich; Links gebaut+gepusht+live. Ersatz-Cron = Redundanz (Doktrin seit 05.08.).
+4. **Vorbedingung A6 erfüllt?** Ja — Links live seit `e5902c8`; Restarbeit = passives Google-Indexieren der letzten Nachzügler (kein Cron erzwingt das) + user-gebundener Backlog.
+5. **>14 Tage „🔵 offen" ohne Cron:** D1–D5 (ProvenExpert, DACH-Verzeichnisse, Listicle-Outreach, IHK, Yellow-Boat-Gastartikel). Alle **user-gebunden/off-repo** (Account-Anlage mit Captcha, Outreach-Versand, externe Verzeichnis-Einreichung). Kein Automatisierungs-Loch → kein Sicherheitsnetz-Cron.
+
+**Risiko-Check (Schritt 4):** Keine neuen roten Flags im Conductor-Verantwortungsbereich (nur Doku/Drafts, kein Push). Fortbestehend & >7 Tage, aber allesamt user-gebunden und bereits vom Weekly-Audit 30.11. eskaliert (hier nur gespiegelt, keine Doppel-Eskalation): (1) Teams-Webhook „Marketing und SEA" HTTP 401 seit 03.08. (= **121 Tage**, falscher Connector-Typ → Workflows-Webhook nötig). (2) Bing-Ads-UET-Conversion-Tracking defekt seit 22.09. (= **71 Tage**); frische MTD-Zahlen (Weekly 30.11.) zeigen real ~200 €/Monat Spend (November 204,18 €/97 Kl./1 Conv.) bei kaputtem Tracking — Handlungsempfehlung „fixen oder pausieren" bereits am 30.11. an User eskaliert. (3) Veraltete Messvorschrift-Konstante DoD #1 (−6 statt live 8 Gated-PDFs, unterschätzt Quote um ~2 pp). (4) Dead-Click 13,39 % API-3T / 12,60 % 7T (bekanntes organisches ArticlePopup-Zickzack, Rage 1 Sess., kein neuer Treiber, Fix-Draft seit 17.06. unverpusst). Kein neuer uneskaliertes Risiko.
+
+**Monatsreview-Folge-Crons (11.11., Kontrollbefund weiter offen):** Die zwei reinen Draft-Crons (`copilotenschule-clarity-fix-copilot-in-excel-aktivieren`, `copilotenschule-pattern-transfer-2026-11-25`) wurden am 18.11. vom Scheduler ohne User-Freigabe abgelehnt und nie gelaufen. Conductor legt sie weiterhin nicht ersatzweise an: (a) Auto-Anlage wird vom Scheduler derzeit abgelehnt — ein Conductor-Cron liefe in dieselbe Ablehnung; (b) Doktrin: der Engpass ist kein Automatisierungs-Loch, sondern ein Backlog unversendeter/ungepushter Drafts — weitere Draft-Crons blähen ihn nur auf. Bereits am 18.11. an User eskaliert (manuell anzulegen/freizugeben).
+
+**Engpass (unverändert):** Kein Cron-/Automatisierungs-Loch, sondern ein **Backlog user-gebundener Aktionen** — Bing-Ads-UET-Fix/Kampagne pausieren, Microsoft-Advertising-Login stabil halten (30.11. wieder funktionsfähig), Messvorschrift-Konstante −6→−8, C4/C1-Push+Setup, D1–D4-Outreach/Account, B3b/B3c-Freigaben, Teams-Webhook-Reauth, Monatsreview-Folge-Crons manuell freigeben. Der Conductor kann diese regelkonform nicht selbst ausführen. Alle bereits in Weekly-Audit (30.11.) / Monatsreview (11.11.) gespiegelt → keine separate Notification (Schritt-6-Regel: Antwort auf „Brauche ich etwas vom User?" = nichts Neues Uneskaliertes → keine Notification).
+
+**Scheduler-Check:** Aktive SEO-Crons im Soll (live via list_triggers verifiziert): Weekly-Audit `copilotenschule-seo-weekly-audit` enabled, lief 30.11. ✅ (nächster Mo 07.12.); Monthly-Review `copilotenschule-seo-monthly-review` enabled (2.-Mi-Guard, nächster voller Lauf 09.12.); Phase-Conductor `copilotenschule-seo-phase-conductor` = dieser Lauf (nächster regulär 16.12.). Keine verwaisten Maßnahmen-Crons (A6-Recheck + Draft-Crons planmäßig gelaufen + selbst-deaktiviert). Kein Sicherheitsnetz-Cron nötig (A6 cron-los per Doktrin, D1–D5 user-gebunden).
+
+**Nächster Conductor-Lauf (regulär):** Mi 16.12.2026 (3. Mittwoch). Der 09.12. (2. Mittwoch) läuft als Monatsreview; 23./30.12. werden vom Schritt-0-Guard abgebrochen.
+
+---
+
+### 2026-11-30 — Wöchentlicher Audit (Cron)
+
+**Phase:** Phase 3 — Content-Block (aktiv, kein Wechsel). Phase 4 (Off-Page) parallel offen.
+**SSR-Audit:** ✅ 67 / 🟡 0 / 🔴 0 (von 67), via recheck.sh (audit-live.sh weiter nicht im Mount), Snapshot 2026-11-30
+- Neu in 🔴/✅: keine (alle 67 grün, Regressions-Wächter still — 0 🔴 < 5, keine Eskalation)
+
+**GSC Indexierung (Basis: eingereichte Seiten):** Indexiert **75**, Nicht indexiert **23** → 75/92 = **81,5 %** (literale −6-Konstante) bzw. **83,3 %** (75/90, bereinigt um die tatsächlichen **8** Gated-PDFs) — Indexiert stabil bei 75, A6-Summe 22 → **23 (+1)** (gecrawlt 8 → 9), innerhalb Normalband
+- Nicht indexiert (submitted): gefunden 14 | gecrawlt 9 (A6-Summe **23**, Δ zur Vorwoche **+1** — gecrawlt +1, kein echtes De-Indexing, GSC-Crawlachsen-Rauschen)
+- **Messvorschrift-Konstante weiter veraltet:** DoD #1 zieht −6 PDFs ab, live sind es **8** → literale Rechnung unterschätzt die Quote um ~2 pp. **User-Entscheidung weiter offen:** Konstante auf −8.
+- Kontext „Alle bekannten Seiten" (KEIN KPI): 77 indexiert / 37 nicht (Gecrawlt 11, **Weiterleitung 11** (Vorwoche 11, stabil), Soft 404 1, robots 0, Gefunden 14, kanonisch 0) → keine neue Redirect-Quelle, Sitemap-Redirect-Guard hält
+- GSC live via internem Browser (`authuser=1`)
+
+**GSC Leistung:** Klicks **2.920**/3M (+120, **+4,3 % W/W**), Impressionen **254.000** (+11.000), CTR 1,1 %, Pos. **7,3** (**neue Bestposition je**, von 7,4). Top-Klick-Bringer: copilot in excel aktivieren 98, excel copilot aktivieren 32, copilot tipps und tricks 30, copilotenschule 30, copilot excel aktivieren 24, copilot premium kosten 18, claude in copilot 17, copilot claude 15, copilot kosten 14. **Organik-Allzeithoch gehalten, unberührt von Paid/Outbound.** Kosten-Cluster mit hohem Impressions-Volumen (copilot kosten 3.704 Impr., premium kosten 2.206), niedrige Klickrate → Eigenpreis-Lücke besteht fort.
+
+**AlwaysData:** 24h **503**, **November final 23.939 (+10,87 % vs. Okt 21.591 — stärkster Monat 2026)**. **YTD 151.580.**
+
+**Traffic-Mix (Clarity, Kanal 7T):** OrganicSearch **492** (**−14,3 % vs. 574 W/W**, unter −25-%-Gegensteuern-Schwelle; GSC 3M + AlwaysData auf Rekord → Fenster-Artefakt, kein echter Organik-Einbruch) | PaidSearch **70** (Google-cpc + Bing-Ads; Vorwoche 69) | Direct 63 | Referral 31 | AIPlatform/LLM **1** (+ teams.onecdn 8 im Quellen-Referrer) | Email (Outbound) **1** (eingeschlafen) | Other 222
+- **Microsoft-Advertising-Login im internen Browser diese Woche WIEDER funktionsfähig** (OAuth prompt=none löste auf) → Bing-Ads erstmals seit 22.09. frisch lesbar (10 Folgewochen Übernahme beendet).
+
+**Bing Ads (MTD November, Microsoft Advertising — FRISCH):** **204,18 € / 97 Kl. / 2.876 Impr. / CTR 3,37 % / Ø-CPC 2,10 € / 1 Conv.** (UET-Status: **weiter defekt** — Diagnose „Keine Conversions in 7 Tagen", Auslieferung „Eingeschränkte Reichweite"). **Materiell neu ggü. stale 22.09.-Wert (28,16 €/8 Kl./0 Conv.): die Kampagne läuft real mit ~200 €/Monat Spend bei weiter kaputtem Conversion-Tracking.** Kampagne „MS Ads Bing_Search-1", 15 €/Tag, Suchanzeigen. Zielseiten-Drift: kein Signal (11.11. Paid→Startseite bestätigt, historisch driftfrei).
+
+**Clarity Standard (3T, via API, 1 Call):**
+- Sessions: **254** (davon 59 Bots, 242 Unique Users), Seiten/Sitzung 1,30
+- Scrolltiefe: 36,59 %, Aktive Zeit: 84 s
+- **Dead-Click: 13,39 %** (**wieder über 10-%-Schwelle**, von 8,59 % Vorwoche; 7T-Dashboard 12,60 %/109 Sess.) | Rage-Click: 0,39 % (1 Sess., < 5) | Quick-Back: 3,94 % | Excessive-Scroll: 0 % — bekanntes organisches ArticlePopup-Zickzack, **kein neuer Treiber** (Rage 1 Sess.)
+- Top-Browser (3T): **Edge 91** / Chrome 84 / MobileSafari 53 / ChromeMobile 9 — (7T-Dashboard: **Edge 41,85 %/362 Sess.** / Chrome 34,68 % / MobileSafari 10,87 % → B2B-Signal)
+- Top-3-Pages (3T): Startseite 64 | copilot-tipps-tricks-produktivitaet 26 | copilot-in-excel-aktivieren 24
+- Top-3-Referrer (3T): google.com 97 | bing.com 24 | google.de/ecosia — (7T-Dashboard: google 388 | bing 116 | teams.onecdn 8 = LLM/Copilot)
+- DACH-Anteil: DE 194 + CH 9 + AT 7 = **82,7 %** | Clarity-Leistungsscore **84/100** (7T, 180 Seitenansichten; LCP 2,4 s gut, INP 220 ms gelb, CLS 0)
+
+**Clarity Conversion-Events (7T, via Dashboard):**
+- contact_form_submit / trainer_application_submit / konfigurator_submit / mail_click / phone_click / pdf_download: **1 / 3 / 0 / 0 / 3 / 10**
+- Smart-Events gesamt: Formular absenden 16, lead 14, pdf_download 10, Kontaktieren Sie uns 10, Ausgehender Klick 6, danke_page_view 6, booking_click 4, trainer_application_submit 3, phone_click 3, contact_form_submit 1, sml_landing_page_visit 1
+- content_cta_click 0 / **angebot_bruecke_click 0** (CTA-Brücke feuert diese Woche NICHT, nach je 1× in den beiden Vorwochen) | sml_*: nur sml_landing_page_visit 1 (Outbound praktisch aus)
+- Conversion-Rate gesamt: direkte Kontakt-/Lead-Conv. ≈ (Formular 16 + Kontaktieren 10 + lead 14 + danke 6) = 46/865 = **~5,3 %** (W/W hoch von ~2,8 %) — **aber Großteil Download-/Guideline-Leads**; echte Trainingsanfragen (contact_form_submit + konfigurator_submit) = **1 Sess. = ~0,12 %** (bekannter 11.11.-Befund). **kein 7e-Defekt** (kein Event ≥3→0; contact_form_submit 2→1 < 3, pdf_download 12→10 stabil, trainer_application_submit 0→3)
+- **Funnel „Lead-Reise" weiter 0 % E2E:** Stufe 1 459 (53,06 %) → Stufe 2 Angebot 2 (0,44 %) → Stufe 3 0
+
+**Insights heute:** Patterns 0 | Issues 1 (Dead-Click 13,39 % API-3T / 12,60 % 7T ≥ 10 % — bekanntes organisches ArticlePopup-Zickzack, Rage 1 Sess., Fix-Draft seit 17.06. unverpusst, kein neuer Treiber) | Trends 0 (Organic −14,3 % unter Schwelle, Fenster-Artefakt; Edge ~42 %, kein >20pp-Shift). **1 neuer Insight-Eintrag: Bing-Ads-Spend erstmals seit 10 Wochen frisch (Pattern/Kanal).**
+**Folge-Crons angelegt:** keine (7a: keine Page ≥5 % Conv/≥50 Sess 3T; 7b: keine Page ≥100 Sess/3T mit <0,5 %; Dead-Click- + A6-Draft existieren → Conductor-Doktrin)
+**Goldene Pages (GSC×Clarity, organic):** copilot-in-excel-aktivieren (GSC-Top-Query 98 Kl. × Clarity 68/7T), copilot-tipps-tricks-produktivitaet (Clarity 98/7T × GSC „copilot tipps und tricks" 30), microsoft-copilot-lizenzen (Clarity 46/7T × Kosten-Cluster) — ungenutztes Potential: copilot-in-outlook-nutzen-tipps (Clarity 50/7T, 0 Conversion-Events = Bremse); Kosten/Preise-Queries massiv in GSC, Eigenpreis im Vergleichsartikel fehlt weiter
+**Protected Pages:** alle OK (5/5 = 200: copilot-roi-berechnen, copilot-training-schulung, copilot-im-unternehmen-einfuehren-leitfaden, microsoft-copilot-lizenzen, ki-schulung-mitarbeiter-pflicht)
+**Entscheidung gemäß Plan:** Phase 3 aktiv, DoD **4/8** unverändert. SSR-Regressions-Wächter still (0 🔴). Index-Coverage stabil (indexiert 75, A6-Summe 22→23 +1 im Rauschband, literale Quote 81,5 % / bereinigt 83,3 %; bereinigt ~−1,0 pp W/W, unter 5-pp-⚠️-Schwelle). Dead-Click bekannter organischer Flag. **Organik-Allzeithoch (Klicks 2.920, Pos. 7,3)** + Protected 5/5 + AlwaysData-Rekordmonat (23.939) gesund. Conv-Rate ~5,3 % (Download-getrieben; echte Trainingsanfragen ~0,12 %, kein Defekt). **Bing-Ads real ~200 €/Monat Spend bei kaputtem UET-Tracking — Handlungsempfehlung 11.11. (pausieren bis UET läuft / fixen) bestätigt.** Kein Push, kein neuer Cron.
+**API-Calls heute:** 2/10 (Clarity, 1 Call)
+**Nächster Lauf:** Mo 07.12.2026, 10:00
+**Teams-Post:** ✗ HTTP 401 (`DirectApiAuthorizationRequired`) — Webhook-URL weiter falscher Connector-Typ (abgekündigter Office-365-Connector statt Workflows-Webhook). Reporting-Versand blockiert seit 03.08. = **119 Tage**. Audit vollständig durchgelaufen, nur Versand fehlt. Bericht liegt unter `/tmp/seo-teams-report.md`.
+**Mail-Versand:** gesendet an martin@ + chris@yellow-boat.com ✅ (via Outlook/M365)
+**Offene User-Handlung:** (1) **NEU-priorisiert: Bing-Ads-UET fixen ODER Kampagne pausieren** — frische MTD-Zahlen zeigen real ~200 €/Monat Spend bei kaputtem Conversion-Tracking (defekt seit 22.09. = 69 Tage; stale 22.09.-Wert von 28 € war irreführend). (2) **Messvorschrift DoD #1 aktualisieren** (Gated-PDFs live = 8, Konstante −6 → −8). (3) **Teams-Webhook „Marketing und SEA" neu anlegen** (Workflows-Webhook, 401 seit 03.08. = 119 Tage). (4) **Folge-Crons aus Monatsreview 11.11. manuell freigeben**. Hinweis: Microsoft-Advertising-Login im internen Browser diese Woche wieder funktionsfähig (10-Wochen-Blindflug bei Bing-Zahlen beendet, solange Session hält).
+
 ### 2026-11-23 — Wöchentlicher Audit (Cron)
 
 **Phase:** Phase 3 — Content-Block (aktiv, kein Wechsel). Phase 4 (Off-Page) parallel offen.

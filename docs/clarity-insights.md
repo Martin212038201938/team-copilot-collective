@@ -240,6 +240,13 @@ nach ca. 2 Wochen Laufzeit empfohlen.
 
 ## Logs (neueste oben — automatisch von Cron-Jobs gepflegt)
 
+### 2026-11-30 — Pattern (Kanal): Bing Ads erstmals seit 10 Wochen frisch — real ~200 €/Monat Spend bei kaputtem UET
+**Quelle:** Wöchentlicher Audit 30.11.2026 — Microsoft Advertising `ui.ads.microsoft.com` (interner Browser-Login nach OAuth prompt=none wieder funktionsfähig; Datumsbereich „Dieser Monat")
+**Befund:** Die seit 22.09. übernommene stale Zahl (28,16 € / 8 Kl. / 0 Conv.) suggerierte einen eingeschlafenen Pilot. Frisch gelesen: **MTD November 204,18 € / 97 Kl. / 2.876 Impr. / CTR 3,37 % / Ø-CPC 2,10 € / 1 Conv.** Die Kampagne „MS Ads Bing_Search-1" (15 €/Tag) läuft also real mit ~200 €/Monat — über 10 Wochen blind berichtet.
+**Tracking:** UET-Conversion-Verfolgung **weiter defekt** (Diagnose „Keine Conversions in 7 Tagen", Auslieferung „Eingeschränkte Reichweite"). Die 1 MTD-Conversion ist nicht belastbar; Spend fließt ohne valide Conversion-Attribution.
+**Handlung:** 11.11.-Empfehlung bestätigt — **Bing pausieren bis UET repariert** ODER UET zügig fixen (Konto-Diagnose „Beheben in 30 Minuten"). Interner-Browser-Login persistiert vorerst → künftige Weeklies sollten frische Bing-Zahlen ziehen, solange die Session hält.
+**Status:** identifiziert → User-Handlung (UET-Fix / Pause-Entscheidung); kein Cron (user-/konto-gebunden)
+
 ### 2026-11-11 — Pattern: Guideline-Download ist die einzige funktionierende Brücke aus dem Ratgeber
 **Quelle:** Monatsreview 11.11.2026 (monthly), Clarity-Seitenfilter 30T
 **Beobachtete Pages:** /guidelines (150 Sess., Formular 31, lead 30, ~20 %) vs. /wissen/copilot-in-outlook-nutzen-tipps (331, 0 Events), /wissen/copilot-tipps-tricks-produktivitaet (335, ~1), /wissen/microsoft-copilot-lizenzen (289, 0), /wissen/copilot-in-excel-aktivieren (243, 0)
