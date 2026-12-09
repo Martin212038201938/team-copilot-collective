@@ -305,6 +305,7 @@ const CopilotCoworkPraxisleitfaden = () => {
         authorName="Martin Lang"
         tableOfContents={tableOfContents}
         relatedContent={[
+          "training:copilot-cowork-schulung",
           "wissen:copilot-cowork-abrechnung-copilot-credits",
           "wissen:claude-in-microsoft-copilot",
           "wissen:copilot-agent-mode-word-excel-powerpoint",
@@ -884,7 +885,11 @@ const CopilotCoworkPraxisleitfaden = () => {
               verantwortliche Person, die beurteilen kann, ob das Ergebnis taugt, und eine ehrliche Messung, wie lange
               die Aufgabe vorher gedauert hat. Ohne diesen Vorher-Wert diskutieren Sie nach drei Monaten über Gefühle
               statt über Ergebnisse. Und planen Sie Zeit für das ein, was keine Technik liefert: Menschen, die lernen,
-              Aufträge zu formulieren und Ergebnisse zu prüfen.
+              Aufträge zu formulieren und Ergebnisse zu prüfen. Genau dafür gibt es unsere{" "}
+              <Link to="/trainings/copilot-cowork-schulung" className="text-primary hover:underline">
+                Microsoft Copilot Cowork Schulung
+              </Link>
+              , ein Halbtagestraining zum agentischen Arbeiten.
             </p>
           </div>
         </section>

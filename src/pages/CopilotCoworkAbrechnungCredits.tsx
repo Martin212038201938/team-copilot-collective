@@ -306,7 +306,7 @@ const CopilotCoworkAbrechnungCredits = () => {
         <TrainingCTA
           topic="Agentenbasiert arbeiten – richtig delegieren und prüfen"
           benefit="Cowork entfaltet seinen Wert erst, wenn das Team Aufgaben sauber an Agenten übergibt und Ergebnisse souverän prüft. Genau das trainieren wir praxisnah."
-          href="/trainings/copilot-grundlagen-prompt-design"
+          href="/trainings/copilot-cowork-schulung"
           label="Training ansehen"
         />
 

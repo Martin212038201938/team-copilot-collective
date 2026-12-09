@@ -36,6 +36,12 @@ const products = [
     meta: "Ganztag oder 2 Tage · mit Copilot-Lizenz",
   },
   {
+    title: "Microsoft Copilot Cowork Schulung",
+    href: "/trainings/copilot-cowork-schulung",
+    text: "Ganze Aufgaben an Cowork übergeben, Ergebnisse prüfen, Projektgedächtnis und eigene Skills einrichten.",
+    meta: "Halbtag · inhouse, online oder in Köln",
+  },
+  {
     title: "Copilot Studio Schulung: KI-Agenten",
     href: "/trainings/copilot-studio-ki-agenten",
     text: "Eigene Agenten für Ihre Fachabteilung bauen und mit Unternehmensdaten verbinden.",

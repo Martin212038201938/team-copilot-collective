@@ -241,7 +241,7 @@ const trainingsSlugs = [
   'copilot-grundlagen-prompt-design', 'microsoft-365-copilot-praxis', 'ausbildung-ki-wissensarbeiter',
   'train-the-trainer-copilot', 'copilot-studio-ki-agenten', 'eu-ai-act-pflichtschulung',
   'copilot-lernreise', 'copilot-excel-rechnungswesen-controlling',
-  'copilot-fuehrungskraefte',
+  'copilot-fuehrungskraefte', 'copilot-cowork-schulung',
 ];
 
 const trainingPages = trainingsSlugs.map(slug => ({

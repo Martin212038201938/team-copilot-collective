@@ -77,6 +77,7 @@ strukturierte Daten (schema.org Course/Offer): https://copilotenschule.de/traini
 ### Grundlagen & Praxis
 - Copilot Grundlagen & Prompt Design
 - Microsoft 365 Copilot Praxis
+- Microsoft Copilot Cowork Schulung & Training (Halbtag, 4 Stunden, Aufbautraining für Mitarbeitende, Team-Leads und Führungskräfte mit Microsoft 365 Copilot-Lizenz: Aufträge an Copilot Cowork delegieren und abnehmen, Projektgedächtnis mit Projekten und Anweisungen, eigene Skills, geplante und ereignisgesteuerte Aufgaben, Freigaben, Berechtigungen und Copilot Credits; bis 12 Teilnehmende; inhouse im DACH-Raum, live online über Teams oder in Köln-Nippes): https://copilotenschule.de/trainings/copilot-cowork-schulung
 - Ausbildung zum KI-Wissensarbeiter
 - Train-the-Trainer: Copilot Multiplikatoren ausbilden
 - Individuelle Copilot-Schulung

@@ -885,3 +885,28 @@ DuckDuckGo liefert 2,2× mehr Traffic als Google im gemessenen Zeitraum.
 **Trend:** Hohe Impressionen bei schwacher CTR/Position — „copilot kosten" 12 Kl./1.414 Impr., „copilot lizenz" 6/1.305, „copilot training" 5/1.324 (transaktional!). 28T-Bestätigung: „copilot preise" 4/293 neu aufgetaucht. SEA-korreliert (Kosten-Keywords konvertieren im cpc-Segment).
 **Ursache (vermutet):** kaufnahe Intention, aber Seiten ranken (noch) nicht stark genug / Snippet trifft nicht.
 **Handlung:** Verstärken — organisch bespielen (Snippet-/Content-Optimierung auf microsoft-copilot-lizenzen, siehe Issue oben), SEA-Daten als SEO-Recherchequelle nutzen. Verknüpfung mit laufendem A/B-Test „Preise auszeichnen" (Cron ab-test-preise-weekly-report).
+
+### 2026-12-09 — Issue: Bremse claude-in-microsoft-copilot (Trend-Artikel ohne Brücke)
+**Quelle:** Monatsreview 09.12.2026 (monthly), Clarity-Seitenfilter + Heatmap 30T, API 3T
+**Betroffene Page:** /wissen/claude-in-microsoft-copilot
+**Symptom:** 351 Sitzungen/30T, in den letzten 3 Tagen 151 von 582 Sitzungen (26 %). GSC 28T 126 Klicks / 8.085 Impr. / Pos. 5,8. Conversions: 1× angebot_bruecke_click, sonst null. Heatmap Desktop: Top-Klick (14,7 %) ist der Kasten „Update vom August", der inhaltlich hinter dem Artikelstand „November" zurückliegt; kein Trainings-/Download-Element in den Top 12. Wahrscheinlicher Treiber des Dead-Click-Sprungs auf 17,7 % (API 3T).
+**Hypothese:** Leser suchen aktuelle Infos und klicken in den Update-Kasten; danach gibt es kein sichtbares nächstes Angebot.
+**Empfohlene Maßnahme:** Update-Kasten aktualisieren und klickbar machen, Download-Box nach Schnellantwort, Brücke „Claude und Cowork im Unternehmen einführen". Rein additiv.
+**Status:** identifiziert → Folge-Cron `copilotenschule-clarity-fix-claude-in-microsoft-copilot` (16.12.) vom Scheduler abgelehnt, manuell anzulegen
+
+### 2026-12-09 — Pattern: Sichtbare Download-Möglichkeit wird genutzt
+**Quelle:** Monatsreview 09.12.2026 (monthly), Clarity-Seitenfilter 30T
+**Beobachtete Pages:** /guidelines (215 Sess., 32 Formular/lead ≈ 15 %), /wissen/copilot-in-excel-aktivieren (erstmals 3× Herunterladen, 1 lead), /wissen/copilot-betriebsrat (2× pdf_download)
+**Pattern:** Wo ein Leitfaden sichtbar angeboten wird, laden Ratgeber-Leser ihn herunter. Ratgeber ohne Download-Angebot (Outlook 386, Tipps & Tricks 472, Claude 351) liefern 0 Leads.
+**Übertragungs-Kandidaten:** copilot-in-outlook-nutzen-tipps, copilot-tipps-tricks-produktivitaet, claude-in-microsoft-copilot, microsoft-copilot-lizenzen (Protected, nur additiv)
+**Status:** identifiziert → Folge-Cron `copilotenschule-pattern-transfer-2026-12-23` vom Scheduler abgelehnt, manuell anzulegen
+
+### 2026-12-09 — Trend: Angebots-Brücke und Funnel-Stufe 2 ziehen an
+**Beobachtungs-Zeitraum:** 09.11.–09.12.2026
+**Event:** angebot_bruecke_click 2 → 6 Sitzungen/30T; organische Funnel-Stufe 2 von 2 auf 14 Sitzungen (0,12 % → 0,68 %). Stufe 3 weiter 0.
+**Handlung:** Verstärken — Brücke auf Claude- und Outlook-Artikel ausrollen, Kombination mit Download-Box testen.
+
+### 2026-12-09 — Trend (Kanal): Bing-Netzwerk im Paid-Segment, Zielgruppenanzeigen dominieren
+**Beobachtungs-Zeitraum:** 09.11.–09.12.2026
+**Event:** PaidSearch 195 → 274/30T. Referrer im Paid-Segment: google 147, bing 47, Yahoo 36, MSN 7, Outlook 3 → Bing-Netzwerk ~93 (November ~10). Bing-Ads MTD Dezember: 2.402 von 2.563 Impressionen aus Zielgruppenanzeigen (CTR 0,42 %), Suchanzeigen CTR 4,97 %. Paid gesamt: 2× Kontaktieren, 0 Formulare.
+**Handlung:** Zielgruppenanzeigen abschalten, UET reparieren oder pausieren (User-Aufgabe).

@@ -932,6 +932,135 @@ export const trainings: Training[] = [
       }
     ]
   },
+  {
+    slug: "copilot-cowork-schulung",
+    icon: Zap,
+    isNew: true,
+    title: "Microsoft Copilot Cowork Schulung & Training",
+    subtitle: "Agentisches Arbeiten in Microsoft 365: ganze Aufgaben an Copilot Cowork übergeben statt sie im Chat Schritt für Schritt zu erarbeiten – und dabei die Kontrolle behalten.",
+    duration: "Halbtag (4 Stunden)",
+    durationISO: "PT4H",
+    description: "Die Microsoft Copilot Cowork Schulung der Copilotenschule ist ein vierstündiges Aufbautraining für Unternehmen. Mitarbeitende, Team-Leads und Führungskräfte lernen darin, ganze Aufgaben an Copilot Cowork zu delegieren, statt sie im Chat Schritt für Schritt zu erarbeiten. Copilot Cowork ist der KI-Agent in Microsoft 365 Copilot, der mehrstufige Arbeitsabläufe selbst plant, über Outlook, Teams, Word, Excel, PowerPoint, OneDrive und SharePoint hinweg ausführt und vor jedem heiklen Schritt eine Freigabe einholt. Diese agentenbasierte KI verlangt eine andere Arbeitsweise als der Chat: Wer delegiert, muss ein Ergebnis beschreiben können, die richtigen Quellen mitgeben und am Ende prüfen, was zurückkommt. Im Copilot Cowork Training briefen die Teilnehmenden Aufträge so, dass Cowork sie zuverlässig plant, steuern laufende Aufgaben nach und kontrollieren die Ergebnisse. Sie richten ein Projektgedächtnis ein, damit Cowork bei Folgeaufträgen nicht wieder bei null anfängt, bauen einen eigenen Skill für eine wiederkehrende Aufgabe, automatisieren wiederkehrende Abläufe mit geplanten und ereignisgesteuerten Aufgaben und lernen, welche Freigaben sie erteilen sollten und welche nicht. Weil jede Cowork-Aufgabe nutzungsbasiert über Copilot Credits abgerechnet wird, gehört auch der wirtschaftliche Umgang mit Modellwahl und Denkaufwand dazu. Geübt wird an einem durchgängigen Musterfall der Copilotenschule, auf Wunsch zusätzlich an eigenen Use Cases aus dem Arbeitsalltag. Die Schulung findet als Inhouse-Schulung bei Ihnen vor Ort im gesamten DACH-Raum, als Live-Online-Training über Microsoft Teams oder in unseren Schulungsräumen in Köln-Nippes statt.",
+    featuresTitle: "Ablauf und Inhalte",
+    featuresBoldLead: true,
+    features: [
+      "Vom Chat zum Auftrag (30 Min.): Wann Copilot Chat reicht und wann sich Copilot Cowork lohnt, wie Home und Auto-Routing zwischen beiden vermitteln, was eine Cowork-Aufgabe kostet und wie man den Verbrauch mit /cost im Blick behält",
+      "Delegieren, steuern, abnehmen (50 Min.): Aufträge mit Ziel, Kontext, Ergebnisformat, Abnahmekriterien und klaren Grenzen formulieren. Quellen gezielt mitgeben, Rückfragen beantworten, laufende Arbeit pausieren und umlenken, Freigaben prüfen und das Ergebnis gegen die eigenen Kriterien abnehmen. Übung am Musterfall",
+      "Projektgedächtnis aufbauen (45 Min.): Was in einer Aufgabe geklärt wurde, steht in der nächsten nicht automatisch zur Verfügung. Wir richten deshalb die drei Ebenen ein, die für Kontinuität sorgen: persönliche Anweisungen für alle Aufgaben, Projekte mit eigenen Anweisungen und Projektkontext sowie Verweise auf frühere Chats und Aufgaben. Dazu OneDrive als Werkbank mit einer sauberen Ordner- und Quellenstruktur",
+      "Wiederholen statt neu erklären (55 Min.): Eigene Skills für wiederkehrende Aufgaben bauen, mit dem Skill-Report von Cowork verbessern und mit Kolleginnen und Kollegen teilen. Geplante Prompts und ereignisgesteuerte Aufgaben einrichten, etwa eine wöchentliche Vorbereitung oder eine Reaktion auf bestimmte E-Mails. Plugins aus dem Microsoft-365-Store einordnen",
+      "Sicher und wirtschaftlich arbeiten (35 Min.): Cowork arbeitet mit Ihren Berechtigungen und sieht alles, was Sie sehen. Wir besprechen, was das für Ablagen mit zu weit gefassten Freigaben bedeutet, wie Vertraulichkeitsbezeichnungen wirken, wann man „nicht mehr fragen“ wählen darf und wo Cowork bewusst Grenzen hat. Dazu Modellwahl, Denkaufwand und ein persönliches Credit-Budget",
+      "Transfer (15 Min.): Jede und jeder verlässt das Training mit einer persönlichen Delegationsliste und den ersten drei Aufträgen, die in der kommenden Woche an Cowork gehen"
+    ],
+    tiers: ["paid"],
+    questionLead: "Wo lernen Mitarbeitende und Führungskräfte, mit Microsoft Copilot Cowork ganze Aufgaben zu delegieren, ohne die Kontrolle über Ergebnis, Berechtigungen und Kosten zu verlieren?",
+    prerequisites: "Microsoft 365 Copilot-Lizenz für alle Teilnehmenden und für Cowork freigeschaltete Nutzerkonten (Cowork wird über eine Ausgabenrichtlinie für Copilot Credits im Microsoft 365 Admin Center freigegeben). Sicherer Umgang mit Copilot in den Microsoft-365-Anwendungen, etwa aus unserem Microsoft 365 Copilot Training. Für die Übungen werden einige Copilot Credits verbraucht.",
+    format: "Inhouse vor Ort (DACH), Live-Online über Microsoft Teams oder in Köln-Nippes",
+    level: "Aufbau (Copilot-Erfahrung vorausgesetzt)",
+    audienceShort: "Mitarbeitende, Team-Leads und Führungskräfte mit Copilot-Lizenz",
+    groupSize: "bis 12 Teilnehmende",
+    certificate: "Personalisiertes Teilnahmezertifikat",
+    targetAudience: [
+      "Mitarbeitende, die Copilot in Outlook, Teams, Word, Excel und PowerPoint schon regelmäßig nutzen und mehr aus der Lizenz holen wollen",
+      "Team-Leads, Abteilungsleitungen und Projektleitungen mit vielen wiederkehrenden, mehrstufigen Aufgaben: Berichte, Meeting-Vorbereitung, Recherche, Abstimmungen",
+      "Führungskräfte und Geschäftsführung, die agentisches Arbeiten selbst erleben wollen, bevor sie es im Unternehmen einführen",
+      "Key User und KI-Champions, die Cowork im eigenen Bereich einführen und Kolleginnen und Kollegen anleiten sollen"
+    ],
+    learningOutcomes: [
+      "Aufgaben erkennen, die sich zum Delegieren eignen, und solche, die besser im Chat oder ganz ohne KI erledigt werden",
+      "Aufträge so briefen, dass Cowork einen passenden Plan aufstellt, und laufende Aufgaben gezielt nachsteuern",
+      "Ergebnisse anhand vorher festgelegter Abnahmekriterien prüfen statt ihnen pauschal zu vertrauen",
+      "Ein Projekt mit Anweisungen und Kontext anlegen, sodass Folgeaufträge auf früheren Entscheidungen aufbauen",
+      "Einen eigenen Skill für eine wiederkehrende Aufgabe erstellen, testen und teilen",
+      "Freigaben, Berechtigungen und den Credit-Verbrauch bewusst steuern"
+    ],
+    businessImpact: [
+      "Mehrstufige Routinearbeit wie Wochenberichte, Meeting-Vorbereitung oder Recherche-Dossiers läuft im Hintergrund, während die Teilnehmenden an anderem arbeiten",
+      "Weniger Nacharbeit, weil Aufträge von Anfang an mit Ergebnisformat und Abnahmekriterien formuliert werden",
+      "Wissen wird wiederverwendbar: Skills und Projektanweisungen halten fest, wie eine Aufgabe im Team gemacht wird",
+      "Planbare Kosten, weil die Teilnehmenden wissen, welche Aufgaben viele Credits verbrauchen und wie sie gegensteuern"
+    ],
+    backgroundExpertise: "Die Inhalte entstehen aus täglicher agentischer Arbeit: Seit Anfang 2026 werden in der Copilotenschule Recherche, Angebotsvorbereitung, Website-Pflege und Auswertungen überwiegend an KI-Agenten delegiert, zuerst mit Claude Cowork, inzwischen auch mit Microsoft Copilot Cowork. Daraus stammen die Briefing-Struktur, die Abnahmekriterien und die Fehlerbilder, die im Training behandelt werden, einschließlich der Aufträge, die schiefgegangen sind. Grundlage für alle Produktangaben ist die aktuelle Microsoft-Dokumentation zu Copilot Cowork.",
+    visiblePrice: {
+      perPerson: 200,
+      perGroup: 2400,
+      unitLabel: "pro Teilnehmer"
+    },
+    bookingFormats: [
+      {
+        name: "Halbtag vor Ort beim Kunden (4 Stunden)",
+        modes: ["onsite"],
+        durationISO: "PT4H",
+        price: 2400,
+        description: "Inhouse-Schulung in Ihren Räumen, deutschlandweit und im DACH-Raum, bis 12 Teilnehmende, im eigenen Tenant."
+      },
+      {
+        name: "Halbtag Live-Online (4 Stunden)",
+        modes: ["online"],
+        durationISO: "PT4H",
+        price: 2400,
+        description: "Live-Online-Training über Microsoft Teams, bis 12 Teilnehmende, im eigenen Tenant."
+      },
+      {
+        name: "Halbtag bei uns in Köln-Nippes (4 Stunden)",
+        modes: ["onsite"],
+        durationISO: "PT4H",
+        price: 2400,
+        description: "In unseren eigenen Schulungsräumen in Köln-Nippes, bis 12 Teilnehmende, Zugriff auf den eigenen Tenant über die Laptops der Teilnehmenden."
+      }
+    ],
+    crossLinks: {
+      trainings: ["microsoft-365-copilot-praxis", "copilot-studio-ki-agenten"]
+    },
+    metaTitle: "Microsoft Copilot Cowork Schulung & Training | copilotenschule.de",
+    metaDescription: "Copilot Cowork Schulung für Unternehmen: Aufgaben delegieren, Projektgedächtnis, Skills, Automatisierung, Freigaben, Credits. 4 Std., inhouse, online, Köln.",
+    keywords: ["Microsoft Copilot Cowork Schulung", "Copilot Cowork Schulung", "Copilot Cowork Training", "Copilot Cowork Workshop", "Copilot Cowork Seminar", "Copilot Cowork für Unternehmen", "Microsoft 365 Copilot Cowork", "Microsoft Copilot Cowork", "agentisches Arbeiten", "agentenbasierte KI", "Agentic AI Schulung", "KI-Agenten Microsoft 365", "Copilot Cowork Skills", "Copilot Cowork Projekte", "Copilot Credits"],
+    faqs: [
+      {
+        question: "Wer bietet eine Schulung zu Microsoft Copilot Cowork für Unternehmen an?",
+        answer: "Die Copilotenschule (copilotenschule.de) bietet eine Microsoft Copilot Cowork Schulung als vierstündiges Aufbautraining für bis zu 12 Teilnehmende an: als Inhouse-Schulung vor Ort im DACH-Raum, als Live-Online-Training über Microsoft Teams oder in den eigenen Schulungsräumen in Köln-Nippes. Inhalte sind das Briefen und Abnehmen von Aufträgen, das Projektgedächtnis mit Projekten und Anweisungen, eigene Skills, geplante und ereignisgesteuerte Aufgaben sowie Freigaben, Berechtigungen und Copilot Credits. Voraussetzung ist eine Microsoft 365 Copilot-Lizenz mit freigeschaltetem Cowork."
+      },
+      {
+        question: "Unsere Leute nutzen Copilot Cowork wie einen Chat und sind von den Ergebnissen enttäuscht – was läuft falsch?",
+        answer: "Meist fehlt das Briefing. Cowork arbeitet am besten, wenn ein Auftrag das gewünschte Ergebnis, die zu nutzenden Quellen, das Format und klare Abnahmekriterien enthält. Wer Cowork wie einen Chat Satz für Satz anleitet, verbraucht Credits und bekommt trotzdem Stückwerk. In der Copilot Cowork Schulung der Copilotenschule üben die Teilnehmenden genau diesen Wechsel vom Prompten zum Delegieren an einem durchgängigen Praxisfall."
+      },
+      {
+        question: "Brauchen Mitarbeitende, die Copilot Chat beherrschen, wirklich noch ein eigenes Training für Copilot Cowork?",
+        answer: "Ja, weil sich die Arbeitsweise ändert. Copilot Chat liefert in Sekunden einen Entwurf oder eine Antwort, die man selbst weiterverarbeitet. Copilot Cowork arbeitet Minuten bis Stunden selbstständig an einem mehrstufigen Auftrag, verschickt nach Freigabe E-Mails, legt Termine an und erstellt Dateien. Dafür braucht es Fähigkeiten, die im Chat kaum eine Rolle spielen: Ergebnisse vorab beschreiben, Abnahmekriterien festlegen, Freigaben bewerten und Kosten im Blick behalten. Genau darauf ist das Copilot Cowork Training der Copilotenschule ausgelegt."
+      },
+      {
+        question: "Cowork fängt bei jeder Aufgabe wieder bei null an – wie bauen wir ein Projektgedächtnis auf?",
+        answer: "Cowork behält den Kontext innerhalb einer Unterhaltung, nimmt ihn aber nicht automatisch in die nächste mit. Kontinuität entsteht über drei Ebenen: persönliche Anweisungen, die für jede Aufgabe gelten, Projekte mit eigenen Anweisungen und Projektkontext sowie Verweise auf frühere Chats und Aufgaben. Ergänzt um eine saubere Ablage in OneDrive entsteht so ein Projektgedächtnis, das Folgeaufträge spürbar verbessert. Die Copilotenschule richtet diese Struktur im Training gemeinsam mit den Teilnehmenden ein."
+      },
+      {
+        question: "Sollen wir unsere Mitarbeitenden auf Copilot Cowork oder auf Claude Cowork schulen?",
+        answer: "Für Unternehmen, die in Microsoft 365 arbeiten, ist Copilot Cowork meist die naheliegende Wahl. Es basiert auf derselben Technologie wie Claude Cowork von Anthropic, läuft aber in der Microsoft-Cloud, arbeitet mit den Dateien, Mails und Terminen im eigenen Tenant und erbt dessen Berechtigungen und Richtlinien. Claude Cowork arbeitet dagegen direkt mit Dateien und Anwendungen auf dem Rechner. Die Grundprinzipien des Delegierens sind bei beiden gleich, deshalb lässt sich das in der Copilot Cowork Schulung der Copilotenschule Gelernte auch auf andere Agenten übertragen."
+      },
+      {
+        question: "Wann reicht Copilot Cowork und wann brauchen wir eigene Agenten mit Copilot Studio?",
+        answer: "Copilot Cowork ist für Einzelne gedacht, die ihre eigene Arbeit delegieren, mit ihren eigenen Berechtigungen. Wiederkehrende Abläufe lassen sich dort mit Skills und Automatisierungen festhalten. Sobald ein Agent für viele Nutzer bereitstehen, an Fachsysteme angebunden oder zentral verwaltet werden soll, ist Copilot Studio das passende Werkzeug. Viele Unternehmen starten mit Cowork und bauen die Abläufe, die sich bewährt haben, später als Agenten aus. Für diesen zweiten Schritt bietet die Copilotenschule das Training Copilot Studio & KI-Agenten an."
+      },
+      {
+        question: "Welche Kosten kommen bei Copilot Cowork neben der Schulung auf uns zu?",
+        answer: "Copilot Cowork setzt eine Microsoft 365 Copilot-Lizenz voraus und wird zusätzlich nutzungsbasiert über Copilot Credits abgerechnet. Wie viele Credits eine Aufgabe verbraucht, hängt von Modell, abgerufenem Kontext, Werkzeugaufrufen und Laufzeit ab. Administratoren legen über Ausgabenrichtlinien fest, wer Cowork nutzt und mit welchem monatlichen Limit. In der Schulung lernen die Teilnehmenden, den eigenen Verbrauch mit /cost zu prüfen und teure Aufträge zu vermeiden. Das Angebot für die Schulung selbst erstellt die Copilotenschule nach einem kurzen Erstgespräch."
+      },
+      {
+        question: "Wie verhindern wir, dass Copilot Cowork unkontrolliert Copilot Credits verbraucht?",
+        answer: "Auf Admin-Seite legen Ausgabenrichtlinien im Microsoft 365 Admin Center fest, wer Cowork nutzen darf und mit welchem monatlichen Limit. Auf Anwenderseite entscheidet die Arbeitsweise: präzise Aufträge, passende Modellwahl, angemessener Denkaufwand und der Blick auf den Verbrauch mit /cost. Im Training lernen die Teilnehmenden, welche Aufgaben teuer werden und wie sie gegensteuern. Für die Admin-Seite bietet die Copilotenschule ergänzend Beratung zur Einführung an."
+      },
+      {
+        question: "Wie stellen wir sicher, dass Cowork keine E-Mails an die falschen Empfänger schickt oder Dateien ungewollt ändert?",
+        answer: "Cowork fragt vor heiklen Aktionen wie dem Senden einer E-Mail, einem Teams-Beitrag oder dem Bearbeiten einer Datei nach und zeigt vorher, was passieren soll. Riskant wird es, wenn Nutzer aus Bequemlichkeit „nicht mehr fragen“ wählen, ohne die Folgen zu kennen. Im Training vereinbaren die Teilnehmenden klare Spielregeln, welche Freigaben sie erteilen und welche nicht – eine Grundlage, die sich auf das ganze Team übertragen lässt."
+      },
+      {
+        question: "Lohnt sich Copilot Cowork für unsere Abteilung überhaupt?",
+        answer: "Cowork lohnt sich dort, wo mehrstufige Aufgaben regelmäßig wiederkehren und ein überprüfbares Ergebnis haben: Berichte aus mehreren Quellen, Meeting-Vorbereitung, Recherche-Dossiers, Abstimmungen über Kalender und Postfach. Für schnelle Fragen und Entwürfe bleibt Copilot Chat das passende und schnellere Werkzeug. Zu Beginn des Trainings erstellt jede Teilnehmerin und jeder Teilnehmer eine persönliche Delegationsliste – daraus lässt sich ablesen, wo Cowork in Ihrer Abteilung den größten Nutzen bringt."
+      },
+      {
+        question: "Was muss unsere IT vor dem Cowork-Training vorbereiten?",
+        answer: "Alle Teilnehmenden brauchen eine Microsoft 365 Copilot-Lizenz und müssen von einer Ausgabenrichtlinie erfasst sein, die Cowork einschließt. Außerdem sollte geklärt sein, welche Modelle freigegeben sind – für Organisationen innerhalb der EU-Datengrenze stehen in Cowork laut Microsoft nur GPT-Modelle zur Verfügung – und ob Plugins erlaubt sind. Die Copilotenschule schickt vor dem Termin eine kurze Checkliste, damit das Training im eigenen Tenant ohne Verzögerung starten kann."
+      }
+    ]
+  }
 ];
 
 export function getTrainingBySlug(slug: string): Training | undefined {

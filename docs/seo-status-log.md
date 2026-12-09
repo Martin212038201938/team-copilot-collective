@@ -8,6 +8,33 @@ Zugriffsregel: Cron-Jobs schreiben einen neuen Eintrag am ANFANG der Logs-Sektio
 
 ## Logs
 
+### 2026-12-09 — Monatsreview (Cron)
+
+**Bericht:** docs/seo-monatsreview-2026-12.md
+**Phase:** Phase 3 — Content-Block (aktiv, kein Wechsel; Exit-Kriterium B3a+B3b+B3c live nicht erfüllt). Phase 4 parallel offen.
+**Definition-of-Done-Score:** 4 von 8 erfüllt (#2, #4, #5, #6)
+
+**Top-Zahlen:**
+- AlwaysData Monat: November final 24.465 (+13,31 % vs. Okt 21.591, stärkster Monat 2026) | Dez MTD 6.291 (Tag 9, Pace ~23k) | YTD 158.397
+- GSC Indexierung (Basis: eingereichte Seiten ohne 6 Gated-PDFs): 75/92 (81,5 %) — bereinigt um die live 8 PDFs 75/90 (83,3 %); seit 30.11. unverändert
+  - Kontext „Alle bekannten Seiten" (KEIN KPI): 76/114 (Weiterleitung 11 stabil, Gecrawlt 12, Gefunden 14, Soft 404 1)
+- GSC Leistung: 3.100/3M | 269.000 Impr. | Pos. 7,3 — 28T 1.190 Kl. / 105.000 Impr. / CTR 1,1 % / Pos. 7,2
+- Traffic-Mix 30T: Organic 2.730 | Google-cpc ~147 | Bing-Ads ~93 Sess. (MTD 18 Kl. / 44,80 €) | email 1 | LLM 25 (+ Teams-CDN 129) | Direct/Rest 192 Direct + 1.012 Other + 287 Referral
+- Bing Ads (MTD): 44,80 € / 18 Kl. / 2.563 Impr. / CTR 0,70 % / CPC 2,49 € / Conv 0 (UET-Status: defekt seit 22.09. = 78 Tage; 94 % der Impr. Zielgruppenanzeigen, CTR 0,42 %)
+- Clarity Sessions/30T: 4.448 (+22,7 %, Dashboard intern) + 1 API-Call 3T 582 Sess., Dead-Click 17,7 % (30T 12,39 %)
+- Conv-Rate: Proxy 2,1 % (Organic) / 0,7 % (cpc gesamt); echte Trainingsanfragen 14 Sess. = 0,31 % gesamt
+- SSR: ✅ 67/67
+
+**Goldene Pages:** /guidelines (~15 %), Startseite (~3,5 %), /trainings (~2 %) — im strengen GSC×Conversion-Sinn weiter keine
+**Bremsen:** claude-in-microsoft-copilot (351 Sess., zuletzt 26 % aller Sess., 0 Conv.), copilot-in-outlook-nutzen-tipps (386, 0 Events), copilot-tipps-tricks-produktivitaet (472, nur Brücke), microsoft-copilot-lizenzen (237, CTR 0,4 %)
+**Hauptbefund:** Organik wächst (+14 % Klicks/28T, +27 % Impr.), aber kaufnahe Begriffe fallen („copilot training" 11,7 → 16,9) und echte Anfragen stagnieren bei 14/Monat. Google-KI-Übersicht zitiert copilotenschule.de jetzt für die Preisfrage, nennt aber nur Wettbewerberpreise.
+**Empfehlung:** (1) Eigenpreis in Vergleichsartikel + /trainings, (2) Claude-Artikel mit Download-Box und Brücke aufrüsten, (3) Bing-Zielgruppenanzeigen abschalten und UET reparieren oder pausieren.
+**Folge-Crons angelegt:** keine — `copilotenschule-clarity-fix-claude-in-microsoft-copilot` (geplant 16.12.) vom Scheduler abgelehnt („needs the user's approval ... skip all approvals"), daher `copilotenschule-pattern-transfer-2026-12-23` nicht erneut versucht. Auftrag Claude-Fix: Draft `docs/drafts/clarity-fix-claude-in-microsoft-copilot-<datum>.md` mit additivem Diff (Update-Kasten aktualisieren/klickbar, Download-Box nach Schnellantwort mit pdf_download-Tracking, Brücke „Claude und Cowork im Unternehmen einführen"; H1/Title/Canonical/erste 100 Wörter unverändert; KPI ≥ 10 pdf_download+angebot_bruecke_click/30T). Auftrag Pattern-Transfer: Download-Box nach Excel-/Guidelines-Muster für Outlook, Tipps & Tricks, Lizenzen (Protected, additiv) als Draft. Beide müssen von Martin manuell angelegt oder freigegeben werden.
+**Nicht frisch:** Google-Ads-Konto (kein Login, Supermetrics-Trial abgelaufen), LLM-Direkttest (Login), GSC-KI-Bericht seitenweise, DoD #3/#4-Scores (übernommen 42/82)
+**API-Calls heute:** 2/10 (Clarity, 1 Call in diesem Lauf)
+
+---
+
 ### 2026-12-07 — Wöchentlicher Audit (Cron)
 
 **Phase:** Phase 3 — Content-Block (aktiv, kein Wechsel). Phase 4 (Off-Page) parallel offen.
