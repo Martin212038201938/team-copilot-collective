@@ -952,7 +952,7 @@ export const trainings: Training[] = [
       "Transfer (15 Min.): Jede und jeder verlässt das Training mit einer persönlichen Delegationsliste und den ersten drei Aufträgen, die in der kommenden Woche an Cowork gehen"
     ],
     tiers: ["paid"],
-    questionLead: "Wo lernen Mitarbeitende und Führungskräfte, mit Microsoft Copilot Cowork ganze Aufgaben zu delegieren, ohne die Kontrolle über Ergebnis, Berechtigungen und Kosten zu verlieren?",
+    questionLead: "Wer bietet ein Training, in dem wir den praktischen Umgang mit Microsoft Copilot Cowork lernen?",
     prerequisites: "Microsoft 365 Copilot-Lizenz für alle Teilnehmenden und für Cowork freigeschaltete Nutzerkonten (Cowork wird über eine Ausgabenrichtlinie für Copilot Credits im Microsoft 365 Admin Center freigegeben). Sicherer Umgang mit Copilot in den Microsoft-365-Anwendungen, etwa aus unserem Microsoft 365 Copilot Training. Für die Übungen werden einige Copilot Credits verbraucht.",
     format: "Inhouse vor Ort (DACH), Live-Online über Microsoft Teams oder in Köln-Nippes",
     level: "Aufbau (Copilot-Erfahrung vorausgesetzt)",
@@ -1057,7 +1057,7 @@ export const trainings: Training[] = [
       },
       {
         question: "Was muss unsere IT vor dem Cowork-Training vorbereiten?",
-        answer: "Alle Teilnehmenden brauchen eine Microsoft 365 Copilot-Lizenz und müssen von einer Ausgabenrichtlinie erfasst sein, die Cowork einschließt. Außerdem sollte geklärt sein, welche Modelle freigegeben sind – für Organisationen innerhalb der EU-Datengrenze stehen in Cowork laut Microsoft nur GPT-Modelle zur Verfügung – und ob Plugins erlaubt sind. Die Copilotenschule schickt vor dem Termin eine kurze Checkliste, damit das Training im eigenen Tenant ohne Verzögerung starten kann."
+        answer: "Alle Teilnehmenden brauchen eine Microsoft 365 Copilot-Lizenz und müssen von einer Ausgabenrichtlinie erfasst sein, die Cowork einschließt. Außerdem sollte geklärt sein, welche Modelle freigegeben sind – seit dem 9. Dezember 2026 verarbeitet Microsoft die Claude-Modelle Opus 5.5 und Sonnet 5.5 für berechtigte Tenants in EU und EFTA innerhalb der EU-Datengrenze, wenn im Admin Center das EU-Hosting gewählt ist – und ob Plugins erlaubt sind. Die Copilotenschule schickt vor dem Termin eine kurze Checkliste, damit das Training im eigenen Tenant ohne Verzögerung starten kann."
       }
     ]
   }

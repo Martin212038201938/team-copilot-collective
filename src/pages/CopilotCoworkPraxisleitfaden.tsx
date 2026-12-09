@@ -108,7 +108,7 @@ const tabellenZeilen = [
   {
     kriterium: "Wofür",
     chat: "Fragen, Entwürfe, Zusammenfassungen",
-    agentMode: "Arbeit in einem Word-, Excel- oder PowerPoint-Dokument",
+    agentMode: "Mehrstufige Aufträge in einer Word-, Excel- oder PowerPoint-Datei",
     cowork: "Mehrstufige Aufgaben über mehrere Anwendungen hinweg",
     builder: "Spezialisierte Assistenten mit festen Anweisungen und Wissensquellen",
     studio: "Agenten und Workflows mit Auslösern, Systemanbindung und eigenen Kanälen",
@@ -116,7 +116,7 @@ const tabellenZeilen = [
   {
     kriterium: "Ihre Rolle",
     chat: "Sie steuern jeden Schritt",
-    agentMode: "Sie arbeiten im Dokument mit",
+    agentMode: "Sie erteilen den Auftrag in der Datei und prüfen die Änderungen",
     cowork: "Sie beschreiben das Ziel, prüfen Zwischenstände und geben frei",
     builder: "Sie wählen den passenden Agenten aus",
     studio: "Fachbereich oder IT baut, viele nutzen",
@@ -132,7 +132,7 @@ const tabellenZeilen = [
   {
     kriterium: "Typisches Beispiel",
     chat: "Mailentwurf, Frage an den Posteingang",
-    agentMode: "Bericht überarbeiten, Excel-Analyse, Foliensatz",
+    agentMode: "Auswertung mit Formeln, PivotTable und Diagramm bauen, Bericht umstrukturieren, Foliensatz erstellen",
     cowork: "Kundentermin vorbereiten, Monatsbericht erstellen und ablegen",
     builder: "Agent, der Fragen zur Reiserichtlinie beantwortet",
     studio: "Workflow, der bei neuen Dateien prüft, informiert und eine Freigabe anstößt",
@@ -159,17 +159,17 @@ const CopilotCoworkPraxisleitfaden = () => {
   const breadcrumbItems = generateWissenBreadcrumbItems(PAGE_TITLE, pageUrl);
 
   const tableOfContents = [
-    { id: "was-cowork-anders-macht", title: "Was Copilot Cowork anders macht als der Chat", level: 2 },
-    { id: "guter-auftrag", title: "Vom Prompt zum Auftrag", level: 2 },
-    { id: "anwendungsfaelle", title: "Anwendungsfälle: Wo sich Cowork heute lohnt", level: 2 },
+    { id: "was-cowork-anders-macht", title: "Funktionsweise: Plan, Freigaben, Zeitpläne, Skills, Grenzen", level: 2 },
+    { id: "guter-auftrag", title: "Aufträge formulieren: Ziel, Kontext, Akzeptanzkriterien, Leitplanken", level: 2 },
+    { id: "anwendungsfaelle", title: "Anwendungsbeispiele mit Beispielaufträgen", level: 2 },
     { id: "vertrieb-marketing", title: "Vertrieb und Marketing", level: 3 },
     { id: "hr-ld", title: "HR und Learning & Development", level: 3 },
     { id: "controlling-projekte", title: "Controlling und Projektarbeit", level: 3 },
-    { id: "steuern-statt-erledigen", title: "Der Preis: Multitasking bis zur Hirnschmelze", level: 2 },
-    { id: "fachkompetenz", title: "Fachkompetenz bewahren, wenn die Umsetzung wegfällt", level: 2 },
-    { id: "abgrenzung", title: "Cowork, Agent Mode oder eigener Agent?", level: 2 },
-    { id: "einfuehrung", title: "Was Entscheider vor dem Start klären sollten", level: 2 },
-    { id: "fazit", title: "Mein Fazit", level: 2 },
+    { id: "steuern-statt-erledigen", title: "Neue Rolle, Überlastung (AI Brain Fry) und Freigabe-Müdigkeit", level: 2 },
+    { id: "fachkompetenz", title: "Fachkompetenz erhalten in Einarbeitung und Ausbildung", level: 2 },
+    { id: "abgrenzung", title: "Abgrenzung: Chat, Agent Mode, Cowork, Agent Builder, Copilot Studio", level: 2 },
+    { id: "einfuehrung", title: "Vor dem Start: Lizenz, Kosten, EU-Datengrenze, Betriebsrat, Einstieg", level: 2 },
+    { id: "fazit", title: "Fazit", level: 2 },
     { id: "faq", title: "Häufig gestellte Fragen", level: 2 },
   ];
 
@@ -182,7 +182,7 @@ const CopilotCoworkPraxisleitfaden = () => {
     {
       name: "Woran erkennen wir, ob eine Aufgabe in Cowork, im Agent Mode oder in einem eigenen Agenten besser aufgehoben ist?",
       answer:
-        "Eine einfache Faustregel hilft: Entsteht genau ein Dokument, reicht der Agent Mode in Word, Excel oder PowerPoint. Braucht die Aufgabe mehrere Anwendungen oder Folgeschritte wie Versand und Terminplanung, ist Cowork richtig. Sollen viele Kolleginnen und Kollegen dieselbe Lösung nutzen oder soll sie ohne Nutzersitzung laufen, gehört sie in einen Agenten aus dem Agent Builder oder aus Copilot Studio. Die Copilotenschule hilft Teams in Trainings und Workshops, diese Einordnung sicher zu treffen, und schult den Bau eigener Agenten mit Copilot Studio.",
+        "Eine einfache Faustregel hilft: Entsteht genau ein Dokument, ist der Agent Mode in Word, Excel oder PowerPoint die richtige Wahl, denn auch dort setzt Copilot Aufträge selbstständig in mehreren Schritten um. Braucht die Aufgabe mehrere Anwendungen oder Folgeschritte wie Versand und Terminplanung, ist Cowork richtig. Sollen viele Kolleginnen und Kollegen dieselbe Lösung nutzen oder soll sie ohne Nutzersitzung laufen, gehört sie in einen Agenten aus dem Agent Builder oder aus Copilot Studio. Die Copilotenschule hilft Teams in Trainings und Workshops, diese Einordnung sicher zu treffen, und schult den Bau eigener Agenten mit Copilot Studio.",
     },
     {
       name: "Wie verhindern wir, dass die Cowork-Kosten aus dem Ruder laufen?",
@@ -192,7 +192,7 @@ const CopilotCoworkPraxisleitfaden = () => {
     {
       name: "Können wir Copilot Cowork als europäisches Unternehmen datenschutzkonform einsetzen?",
       answer:
-        "Cowork arbeitet innerhalb der Sicherheits- und Compliance-Grenzen von Microsoft 365, nutzt ausschließlich die Berechtigungen der jeweiligen Person und übernimmt Vertraulichkeitsbezeichnungen. Tenants innerhalb der EU-Datengrenze können in Cowork derzeit nur GPT-Modelle verwenden. Microsoft hat angekündigt, die Verarbeitung der Claude-Modelle Anfang Dezember 2026 in die EU-Datengrenze zu verlagern und Claude am 9. Dezember 2026 für berechtigte EU-Tenants ohne eigene Auswahl standardmäßig einzuschalten. Diese Entscheidung sollte gemeinsam mit dem Datenschutz getroffen werden. Die Copilotenschule erklärt Führungskräften, Datenschutzverantwortlichen und Betriebsräten verständlich, was Cowork technisch tut.",
+        "Cowork arbeitet innerhalb der Sicherheits- und Compliance-Grenzen von Microsoft 365, nutzt ausschließlich die Berechtigungen der jeweiligen Person und übernimmt Vertraulichkeitsbezeichnungen. GPT-Modelle von Microsoft und OpenAI verarbeitet Cowork für Nutzer in der EU innerhalb der EU-Datengrenze, solange kein Flex-Routing erlaubt ist. Seit dem 9. Dezember 2026 gilt das für berechtigte Tenants in EU und EFTA auch für die Claude-Modelle Opus 5.5 und Sonnet 5.5, wenn im Microsoft 365 Admin Center nur die in der EU gehosteten Claude-Modelle freigegeben sind. Andere Claude-Modelle werden weiterhin außerhalb der EU-Datengrenze verarbeitet. Tenants, die Claude schon vor dem 9. Dezember freigegeben hatten, stehen auf Modellen innerhalb und außerhalb der EU und müssen selbst auf EU-Hosting umstellen. Diese Einstellungen sollten IT und Datenschutz gemeinsam festlegen. Die Copilotenschule erklärt Führungskräften, Datenschutzverantwortlichen und Betriebsräten verständlich, was Cowork technisch tut.",
     },
     {
       name: "Unsere Mitarbeitenden befürchten, dass Cowork ihre Arbeit übernimmt. Wie gehen wir damit um?",
@@ -207,7 +207,12 @@ const CopilotCoworkPraxisleitfaden = () => {
     {
       name: "Wie messen wir, ob sich Copilot Cowork für uns lohnt?",
       answer:
-        "Messen Sie vor dem Pilot, wie lange eine konkrete Aufgabe heute dauert und wie oft das Ergebnis nachgearbeitet werden muss, und vergleichen Sie das mit dem Aufwand inklusive Prüfzeit während des Pilots. Ohne diesen Vorher-Wert bleibt jede Bewertung ein Bauchgefühl. Starten Sie mit einer klar umrissenen Aufgabe und einem Verantwortlichen, der die Qualität beurteilen kann. Die Copilotenschule hilft Entscheidern im Erstgespräch und in der Strategieberatung, einen Pilot aufzusetzen, der belastbare Antworten liefert.",
+        "Nicht an der Zeitersparnis einer einzelnen, vorab ausgewählten Aufgabe. Cowork verändert die Art zu arbeiten, und dieser Wechsel dauert Monate, nicht Wochen. Aussagekräftiger ist, wie sich die Arbeit entwickelt: Welche Aufgaben geben Ihre Leute nach einigen Wochen ab, an die vorher niemand gedacht hat? Wie viel Prüf- und Nacharbeit fällt an? Und wie entwickelt sich der Credit-Verbrauch pro Person, den Sie im Microsoft 365 Admin Center sehen? Wer zu früh und zu eng misst, bewertet ein Werkzeug und übersieht die Arbeitsweise. Die Copilotenschule hilft Entscheidern im Erstgespräch, den Rahmen für den Start so zu setzen, dass Erfahrungen entstehen können.",
+    },
+    {
+      name: "Wie steige ich in die Arbeit mit Copilot Cowork ein?",
+      answer:
+        "Innerhalb der rechtlichen und finanziellen Rahmenbedingungen, die vorab zu klären sind: einfach ausprobieren. Es handelt sich weniger um ein neues Tool als um eine neue Art zu arbeiten, und diesen Wandel bei uns selbst herbeizuführen, dauert für uns Menschen lange. Die Use Cases kommen mit der Zeit, wenn man in diesem neuen Arbeitsmodus arbeitet. Es lohnt sich aber immer, sich Impulse von außen zu holen, sei es durch Trainings wie die Microsoft Copilot Cowork Schulung der Copilotenschule oder durch eigene Recherche, zum Beispiel auf YouTube.",
     },
   ];
 
@@ -223,7 +228,7 @@ const CopilotCoworkPraxisleitfaden = () => {
         "author": getAuthorSchemaMarkup(martinLang),
         "publisher": { "@id": "https://copilotenschule.de/#organization" },
         "datePublished": "2026-11-26",
-        "dateModified": "2026-11-26",
+        "dateModified": "2026-12-09",
         "keywords": [
           "Copilot Cowork",
           "Microsoft Copilot Cowork",
@@ -281,6 +286,7 @@ const CopilotCoworkPraxisleitfaden = () => {
           "Copilot Cowork Skills",
           "Copilot Cowork Freigabe",
           "Copilot Cowork EU Data Boundary",
+          "Copilot Cowork EU-Datengrenze Claude",
           "Copilot Cowork Einführung",
           "agentisches Arbeiten Microsoft 365",
           "Zukunft der Arbeit KI",
@@ -291,7 +297,7 @@ const CopilotCoworkPraxisleitfaden = () => {
         schema={schema}
         author={martinLang}
         publishedTime="2026-11-26T09:00:00+01:00"
-        modifiedTime="2026-11-26T09:00:00+01:00"
+        modifiedTime="2026-12-09T18:00:00+01:00"
       />
 
       <ContentLayout
@@ -300,8 +306,8 @@ const CopilotCoworkPraxisleitfaden = () => {
           { label: "Copilot Cowork Praxisleitfaden", href: `/wissen/${SLUG}` },
         ]}
         title={PAGE_TITLE}
-        description="Copilot Cowork ist kein weiteres Feature, sondern eine völlig andere Art zu arbeiten. Wie Sie Arbeit wirklich abgeben, welche Anwendungsfälle sich lohnen, wann Agent Mode oder ein eigener Agent besser passt und welche Kompetenz Sie trotzdem behalten müssen."
-        lastUpdated="26. November 2026"
+        description="Copilot Cowork ist kein weiteres Feature, sondern eine völlig andere Art zu arbeiten. Wie Sie Aufgaben an Cowork abgeben, welche Anwendungsfälle sich lohnen, wann Agent Mode oder ein eigener Agent besser passt und welche Kompetenz Sie trotzdem behalten müssen."
+        lastUpdated="9. Dezember 2026"
         authorName="Martin Lang"
         tableOfContents={tableOfContents}
         relatedContent={[
@@ -314,25 +320,43 @@ const CopilotCoworkPraxisleitfaden = () => {
         ]}
       >
         {/* Schnellantwort */}
-        <Card className="mb-8 border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-amber-500/5">
+        <Card className="mb-4 border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-amber-500/5">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">Schnellantwort</CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-base leading-relaxed">
-              Copilot Cowork ist das agentische System in Microsoft Copilot und steht für eine grundlegend andere Art
-              zu arbeiten. Sie beschreiben ein Ergebnis, Cowork
-              plant die Schritte, arbeitet sich durch Outlook, Teams, Word, Excel, PowerPoint, OneDrive und
-              SharePoint und hält vor heiklen Aktionen wie dem Versand einer Mail an, bis Sie freigeben. Ihre Arbeit
+              Copilot Cowork ist der Agent in Microsoft Copilot, der ganze Aufgaben über mehrere Anwendungen hinweg
+              erledigt. Sie beschreiben ein Ergebnis, Cowork plant die Schritte, arbeitet sich durch Outlook, Teams,
+              Word, Excel, PowerPoint, OneDrive und SharePoint und hält vor heiklen Aktionen wie dem Versand einer
+              Mail an, bis Sie freigeben. Agentisch arbeiten lässt sich in Microsoft 365 schon länger: Im Agent Mode
+              von Word, Excel und PowerPoint setzt Copilot Aufträge in mehreren Schritten direkt in der geöffneten
+              Datei um. Cowork trägt diese Arbeitsweise aus der einzelnen Datei in den ganzen Arbeitstag. Ihre Rolle
               verschiebt sich damit vom Erledigen zum Steuern: Sie formulieren Ziel, Kontext, Akzeptanzkriterien und
-              Leitplanken und prüfen das Ergebnis. Umso wichtiger wird es, die eigene Fachkompetenz zu bewahren, gerade
-              in Einarbeitung und Ausbildung. Für Arbeit in einem einzelnen Dokument genügt der Agent Mode in
-              Word, Excel und PowerPoint. Für Abläufe, die viele nutzen oder die ohne Sie laufen sollen, ist ein
-              eigener Agent die bessere Wahl. Voraussetzung ist eine Microsoft 365 Copilot-Lizenz, Cowork selbst wird
-              zusätzlich nach Verbrauch abgerechnet.
+              Leitplanken und prüfen das Ergebnis. Umso wichtiger wird es, die eigene Fachkompetenz zu bewahren,
+              gerade in Einarbeitung und Ausbildung. Für Lösungen, die viele nutzen oder die ohne Sie laufen sollen,
+              ist ein eigener Agent die bessere Wahl. Voraussetzung ist eine Microsoft 365 Copilot-Lizenz, Cowork
+              selbst wird zusätzlich nach Verbrauch abgerechnet. Seit dem 9. Dezember 2026 verarbeitet Microsoft die
+              Claude-Modelle Opus 5.5 und Sonnet 5.5 für berechtigte Tenants in EU und EFTA innerhalb der
+              EU-Datengrenze, sofern im Admin Center das EU-Hosting gewählt ist.
             </p>
           </CardContent>
         </Card>
+
+        {/* Trainingshinweis */}
+        <div className="mb-8 rounded-lg border border-primary/30 bg-primary/5 px-4 py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
+          <p className="flex-1 text-sm sm:text-base leading-relaxed">
+            <span className="font-semibold">Training:</span> Ganze Aufgaben an Cowork übergeben und dabei die
+            Kontrolle behalten, das trainieren wir in der Microsoft Copilot Cowork Schulung. Halbtag, inhouse im
+            DACH-Raum, live online über Teams oder in Köln.
+          </p>
+          <Link
+            to="/trainings/copilot-cowork-schulung"
+            className="inline-flex items-center justify-center shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
+          >
+            Zum Cowork-Training
+          </Link>
+        </div>
 
         {/* Einleitung */}
         <div className="prose prose-lg max-w-none dark:prose-invert mb-4">
@@ -359,10 +383,11 @@ const CopilotCoworkPraxisleitfaden = () => {
             entscheidende Unterschied liegt in der Umgebung. Copilot Cowork arbeitet mit den Berechtigungen der
             jeweiligen Person, übernimmt Vertraulichkeitsbezeichnungen und bleibt innerhalb der Sicherheits- und
             Compliance-Regeln, die ein Unternehmen für seinen Tenant ohnehin festgelegt hat. Für europäische
-            Unternehmen kommt eine Nachricht dazu, auf die viele gewartet haben: Microsoft hat angekündigt, die
-            Verarbeitung der Claude-Modelle in Copilot ab Anfang Dezember 2026 in die EU-Datengrenze zu holen, Cowork
-            eingeschlossen. Damit fällt das wichtigste Argument weg, das bisher gegen diese Modelle in europäischen
-            Tenants sprach.
+            Unternehmen hat sich am 9. Dezember 2026 etwas geändert, auf das viele gewartet haben: Seitdem
+            verarbeitet Microsoft die Claude-Modelle Opus 5.5 und Sonnet 5.5 für berechtigte Tenants in der EU und
+            der EFTA innerhalb der EU-Datengrenze, wenn der Admin das EU-Hosting gewählt hat. Für diese beiden
+            Modelle fällt damit das Argument weg, mit dem viele Datenschutzverantwortliche Claude in Copilot bisher
+            abgelehnt haben. Welche Details dabei trotzdem zählen, beschreibe ich weiter unten.
           </p>
           <p>
             Wer Cowork für ein weiteres Copilot-Feature hält, unterschätzt, was hier passiert. Es ist eine komplett
@@ -379,8 +404,17 @@ const CopilotCoworkPraxisleitfaden = () => {
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Was Copilot Cowork anders macht als der Chat</h2>
           <div className="prose prose-lg max-w-none dark:prose-invert">
             <p>
-              Der Unterschied zwischen Copilot Chat und Cowork liegt nicht in der Intelligenz des Modells, sondern
-              darin, wer die Schritte macht. Im Chat steuern Sie jeden Schritt selbst. Sie fragen, lesen die Antwort,
+              Agentisches Arbeiten gibt es in Microsoft 365 nicht erst seit Cowork. Wer im Agent Mode von Excel,
+              den Microsoft inzwischen „Edit with Copilot“ nennt, eine Auswertung in Auftrag gibt, sieht zu, wie
+              Copilot selbstständig Tabellen anlegt, Formeln schreibt und PivotTables und Diagramme baut. In Word und
+              PowerPoint funktioniert das ähnlich. Das ist bereits Delegation und nicht bloß Vorformulieren. Der
+              Unterschied zu Cowork liegt im Aktionsradius. Der Agent Mode arbeitet in der Datei, die Sie geöffnet
+              haben. Cowork arbeitet über Postfach, Kalender, Teams, OneDrive und SharePoint hinweg, erzeugt mehrere
+              Ergebnisse auf einmal und erledigt Folgeschritte wie Versand und Terminplanung.
+            </p>
+            <p>
+              Gegenüber dem Copilot Chat ist der Unterschied noch deutlicher. Er liegt nicht in der Intelligenz des
+              Modells, sondern darin, wer die Schritte macht. Im Chat steuern Sie jeden Schritt selbst. Sie fragen, lesen die Antwort,
               entscheiden über den nächsten Schritt, kopieren den Text in eine Mail und schicken sie ab. In Cowork
               beschreiben Sie das Ergebnis. Cowork macht daraus einen Plan, arbeitet die Schritte nacheinander ab und
               zeigt Ihnen laufend, woran es gerade sitzt. Es durchsucht Postfach, Teams-Nachrichten und Dateien,
@@ -499,12 +533,13 @@ const CopilotCoworkPraxisleitfaden = () => {
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Anwendungsfälle: Wo sich Cowork heute lohnt</h2>
           <div className="prose prose-lg max-w-none dark:prose-invert">
             <p>
-              Welche Aufgaben eignen sich? Microsoft liefert in seinen Einführungsleitfäden eine brauchbare
-              Richtschnur: wiederkehrende Arbeit, die Urteilsvermögen verlangt, sich aus mehreren Quellen speist und
-              einen klaren Verantwortlichen hat. Ich ergänze ein Kriterium, das in keinem Leitfaden steht und
-              trotzdem über Erfolg oder Frust entscheidet. Das Ergebnis muss sich in wenigen Minuten prüfen lassen.
-              Wenn die Kontrolle so lange dauert wie das Selbermachen, haben Sie nichts gewonnen. Die folgenden
-              Beispiele sind typische Muster aus drei Bereichen, keine Hochglanz-Demos.
+              Welche Aufgaben eignen sich? Grundsätzlich jede, bei der Sie heute zwischen mehreren Anwendungen hin-
+              und herspringen, Informationen zusammentragen und daraus etwas Neues bauen. Ob die Aufgabe einmalig ist
+              oder jede Woche anfällt, spielt für Cowork keine Rolle. Genau darin unterscheidet es sich von einem
+              Agenten, der sich erst lohnt, wenn ein Ablauf immer wieder gleich läuft. Ein Kriterium entscheidet
+              trotzdem über Erfolg oder Frust: Das Ergebnis muss sich in wenigen Minuten prüfen lassen. Wenn die
+              Kontrolle so lange dauert wie das Selbermachen, haben Sie nichts gewonnen. Die folgenden Beispiele sind
+              typische Muster aus drei Bereichen, keine Hochglanz-Demos.
             </p>
           </div>
 
@@ -760,9 +795,12 @@ const CopilotCoworkPraxisleitfaden = () => {
               <Link to="/wissen/copilot-agent-mode-word-excel-powerpoint" className="text-primary hover:underline">
                 Agent Mode in Word, Excel und PowerPoint
               </Link>{" "}
-              arbeitet innerhalb eines Dokuments. Er schreibt um, strukturiert, rechnet und baut Folien, und zwar
-              direkt in der Datei, die Sie gerade geöffnet haben. Das ist die richtige Wahl, wenn am Ende genau ein
-              Dokument steht und Sie ohnehin daran sitzen. Cowork arbeitet dagegen anwendungsübergreifend. Es holt
+              ist bereits agentisches Arbeiten. Sie erteilen einen Auftrag, und Copilot setzt ihn in mehreren
+              Schritten direkt in der geöffneten Datei um: In Excel legt er Tabellen an, schreibt Formeln und baut
+              PivotTables und Diagramme, in Word überarbeitet und strukturiert er ganze Dokumente, in PowerPoint
+              erstellt er Foliensätze. Für die meisten Anwender war das der erste und größte Schritt ins agentische
+              Arbeiten, und es ist die richtige Wahl, wenn am Ende genau ein Dokument steht. Cowork arbeitet dagegen
+              anwendungsübergreifend. Es holt
               Informationen aus Mails, Teams und mehreren Dateien, erzeugt mehrere Ergebnisse auf einmal und erledigt
               Folgeschritte wie Versand oder Terminplanung. Als Faustregel taugt: ein Dokument, Agent Mode. Mehrere
               Anwendungen oder Schritte nach dem Dokument, Cowork.
@@ -784,13 +822,13 @@ const CopilotCoworkPraxisleitfaden = () => {
           <div className="my-8 overflow-x-auto max-w-[calc(100vw-2rem)]">
             <table className="w-full text-sm border-collapse min-w-[760px]">
               <caption className="text-left text-sm text-muted-foreground mb-2">
-                Copilot Chat, Agent Mode, Cowork und Agenten im Vergleich (Stand November 2026)
+                Copilot Chat, Agent Mode, Cowork und Agenten im Vergleich (Stand Dezember 2026)
               </caption>
               <thead>
                 <tr className="bg-gray-100 dark:bg-gray-800">
                   <th className={thClass} scope="col"></th>
                   <th className={thClass} scope="col">Copilot Chat</th>
-                  <th className={thClass} scope="col">Agent Mode in Office</th>
+                  <th className={thClass} scope="col">Agent Mode in Word, Excel, PowerPoint</th>
                   <th className={`${thClass} bg-primary/10`} scope="col">Copilot Cowork</th>
                   <th className={thClass} scope="col">Agent Builder</th>
                   <th className={thClass} scope="col">Copilot Studio</th>
@@ -855,13 +893,31 @@ const CopilotCoworkPraxisleitfaden = () => {
               günstiger.
             </p>
             <p>
-              Beim Datenschutz hat sich in den letzten Wochen einiges bewegt. Tenants innerhalb der EU-Datengrenze
-              können in Cowork derzeit nur die GPT-Modelle nutzen. Microsoft hat angekündigt, die Verarbeitung der
-              Claude-Modelle in Copilot Anfang Dezember 2026 in die EU-Datengrenze zu verlagern, Cowork eingeschlossen.
-              Laut Message Center (MC1546438) schaltet Microsoft Claude am 9. Dezember 2026 zudem für berechtigte
-              EU- und EFTA-Tenants standardmäßig ein, die bis dahin keine eigene Auswahl getroffen haben. Wer das nicht
-              möchte, muss vorher aktiv widersprechen. Diese Entscheidung gehört nicht nebenbei ins Admin Center,
-              sondern auf den Tisch von IT und Datenschutz gemeinsam. Hintergründe zum{" "}
+              Beim Datenschutz hat sich am 9. Dezember 2026 einiges geändert. Die GPT-Modelle von Microsoft und
+              OpenAI verarbeitet Cowork für Nutzer in der EU ohnehin innerhalb der EU-Datengrenze. Seit dem 9.
+              Dezember gilt das für berechtigte Tenants in der EU und der EFTA auch für die Claude-Modelle Opus 5.5
+              und Sonnet 5.5. Im Microsoft 365 Admin Center gibt es dafür eine neue Auswahl, welche Claude-Modelle
+              verfügbar sind: nur die in der EU gehosteten oder auch die außerhalb der EU. Drei Details entscheiden,
+              ob die Daten tatsächlich in der EU bleiben. Erstens gilt die Zusage nur für diese beiden Modelle, alle
+              anderen Claude-Modelle verarbeitet Anthropic weiterhin in den USA. Zweitens hängt die Voreinstellung von
+              der Vorgeschichte des Tenants ab. Wo bis zum 9. Dezember niemand eine Auswahl getroffen hatte, ist Claude jetzt für alle
+              Nutzer mit EU-Hosting aktiviert. Wer Claude schon vorher freigegeben hatte, auch nur für die
+              Microsoft-365-Apps, steht auf Modellen innerhalb und außerhalb der EU und muss selbst umstellen.
+              Drittens kann die Verarbeitung bei Lastspitzen die EU-Datengrenze verlassen, wenn{" "}
+              <Link to="/wissen/copilot-flex-routing-eu-verarbeitung" className="text-primary hover:underline">
+                Flex-Routing
+              </Link>{" "}
+              erlaubt ist. Wer das ausschließen will, schaltet es ab.
+            </p>
+            <p>
+              Schwarz auf weiß steht die Neuerung bislang in Microsofts Dokumentation, nicht als eigener Passus im
+              Vertrag. Die Privacy and Security Terms der Product Terms regeln die EU-Datengrenze allgemein und
+              verweisen für Ausnahmen auf Microsofts Transparenzdokumentation. Dort steht seit dem 9. Dezember, dass
+              Kundendaten für einen Teil der Claude-Modelle innerhalb der EU-Datengrenze verarbeitet und gespeichert
+              werden und für alle anderen bei Anthropic in den USA. Die Cowork-Dokumentation selbst nennt bei der
+              EU-Verarbeitung bisher nur die Modelle von Microsoft und OpenAI. Diese Lücke sollten IT und Datenschutz
+              gemeinsam bewerten, bevor sie Claude in Cowork freigeben. Die Entscheidung gehört nicht nebenbei ins
+              Admin Center. Hintergründe zum{" "}
               <Link to="/wissen/copilot-sicherheit-datenschutz" className="text-primary hover:underline">
                 Datenschutzrahmen von Copilot
               </Link>{" "}
@@ -876,16 +932,19 @@ const CopilotCoworkPraxisleitfaden = () => {
               sichtbar, wo im Tenant zu großzügig geteilt wurde. Wer das Thema Oversharing bei der Copilot-Einführung
               vertagt hat, sollte es spätestens jetzt angehen. Und der Betriebsrat gehört früh an den Tisch. Bei
               Copilot ist er in aller Regel ohnehin beteiligt, Cowork verändert aber die Qualität der Diskussion. Das
-              System schlägt nicht mehr nur Texte vor, es verschickt im Namen von Mitarbeitenden Mails, legt Termine an
-              und postet in Teams.
+              System bearbeitet nicht mehr nur Dateien, es verschickt im Namen von Mitarbeitenden Mails, legt Termine
+              an und postet in Teams.
             </p>
             <p>
-              Für den Start rate ich zu dem, was Microsoft in seinen Leitfäden selbst empfiehlt: mit einer Aufgabe
-              beginnen, nicht mit einem ganzen Fachbereich. Eine Handvoll Nutzer, ein klar umrissener Ablauf, eine
-              verantwortliche Person, die beurteilen kann, ob das Ergebnis taugt, und eine ehrliche Messung, wie lange
-              die Aufgabe vorher gedauert hat. Ohne diesen Vorher-Wert diskutieren Sie nach drei Monaten über Gefühle
-              statt über Ergebnisse. Und planen Sie Zeit für das ein, was keine Technik liefert: Menschen, die lernen,
-              Aufträge zu formulieren und Ergebnisse zu prüfen. Genau dafür gibt es unsere{" "}
+              Und dann: anfangen. Microsoft empfiehlt in seinen Leitfäden, mit einer einzelnen Aufgabe zu beginnen
+              statt mit einem ganzen Fachbereich, und viele bauen daraus einen Pilot mit vorab festgelegtem Use Case
+              und Vorher-Messung. Ich sehe das anders. Sind Lizenz, Budget,
+              Datenschutz und Betriebsrat geklärt, sollten die Leute Cowork einfach ausprobieren. Cowork ist weniger
+              ein neues Werkzeug als eine neue Art zu arbeiten, und diesen Wechsel vollzieht niemand nach Projektplan.
+              Wir Menschen brauchen dafür lange. Die Anwendungsfälle zeigen sich, wenn man eine Weile in diesem Modus
+              arbeitet, und oft sind es andere als die, die man vorher auf die Folie geschrieben hätte. Was den
+              Einstieg beschleunigt, sind Impulse von außen, aus eigener Recherche oder aus einem Training. Genau
+              dafür gibt es unsere{" "}
               <Link to="/trainings/copilot-cowork-schulung" className="text-primary hover:underline">
                 Microsoft Copilot Cowork Schulung
               </Link>
@@ -899,19 +958,21 @@ const CopilotCoworkPraxisleitfaden = () => {
           <h2 className="text-2xl md:text-3xl font-bold mb-2">Mein Fazit: Ein echter Sprung, der etwas kostet</h2>
           <div className="prose prose-lg max-w-none dark:prose-invert">
             <p>
-              Copilot Cowork ist für mich der größte Schritt, den Copilot seit seinem Start gemacht hat, und mehr als
-              das: ein Vorgeschmack darauf, wie Wissensarbeit in ein paar Jahren aussehen wird. Zum ersten Mal lässt
-              sich in Microsoft 365 Arbeit wirklich abgeben, statt sie sich nur vorformulieren zu lassen, und das
-              innerhalb der Sicherheits- und Datenschutzwelt, in der die meisten Unternehmen ohnehin arbeiten. Ich bin
-              überzeugt, dass wir schon bald viele Tätigkeiten vollständig delegieren, für die wir heute noch Stunden
-              blocken.
+              Copilot Cowork ist ein Vorgeschmack darauf, wie Wissensarbeit in ein paar Jahren aussehen wird.
+              Agentisch arbeiten konnte man in Microsoft 365 aber schon vorher. Mit dem Agent Mode in Excel, Word und
+              PowerPoint geben viele heute ganze Aufträge ab, die Copilot in mehreren Schritten direkt in der Datei
+              erledigt. Für die allermeisten Anwender war das der größte Schritt seit dem Start von Copilot. Cowork ist
+              der nächste große Schritt, damit agentisches Arbeiten im Arbeitsalltag der breiten Masse ankommt: raus
+              aus der einzelnen Datei, hinein in Postfach, Kalender, Teams und Ablage, und das innerhalb der
+              Sicherheits- und Datenschutzwelt, in der die meisten Unternehmen ohnehin arbeiten. Ich bin überzeugt,
+              dass wir schon bald viele Tätigkeiten vollständig delegieren, für die wir heute noch Stunden blocken.
             </p>
             <p>
               Der Preis dafür ist eine neue Art von Arbeit. Wer delegiert, muss wissen, was er will, muss es klar
               sagen können und muss das Ergebnis beurteilen können. Neu sind diese Fähigkeiten nicht, gute
               Führungskräfte und Product Owner brauchen sie seit jeher. Neu ist, dass jetzt jeder Wissensarbeiter sie
-              braucht, und zwar mehrmals pro Stunde. Unternehmen, die Cowork einfach freischalten und auf Selbstlernen
-              setzen, werden enttäuscht sein. Unternehmen, die ihren Leuten das Delegieren beibringen und gleichzeitig
+              braucht, und zwar mehrmals pro Stunde. Unternehmen, die Cowork freischalten und ihre Leute damit allein
+              lassen, werden enttäuscht sein. Unternehmen, die ihren Leuten das Delegieren beibringen und gleichzeitig
               darauf achten, dass das Fachwissen im Haus bleibt, gewinnen Zeit für die Arbeit, die kein Agent
               übernimmt: entscheiden, abwägen, Beziehungen pflegen.
             </p>

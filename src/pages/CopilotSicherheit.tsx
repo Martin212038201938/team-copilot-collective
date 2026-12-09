@@ -61,7 +61,7 @@ const CopilotSicherheit = () => {
           "@id": "https://copilotenschule.de/#organization"
         },
         "datePublished": "2025-11-11",
-        "dateModified": "2026-11-24",
+        "dateModified": "2026-12-09",
         "mainEntityOfPage": {
           "@type": "WebPage",
           "@id": pageUrl
@@ -113,7 +113,7 @@ const CopilotSicherheit = () => {
         schema={schema}
         author={martinLang}
         publishedTime="2025-11-11T09:00:00+01:00"
-        modifiedTime="2026-11-24T09:00:00+01:00"
+        modifiedTime="2026-12-09T18:00:00+01:00"
       />
 
       <ContentLayout
@@ -123,7 +123,7 @@ const CopilotSicherheit = () => {
         ]}
         title={PAGE_TITLE}
         description="Ehrliche Antworten auf die häufigsten Datenschutz-Fragen rund um Microsoft 365 Copilot – für Endanwender und Entscheider."
-        lastUpdated="24. November 2026"
+        lastUpdated="9. Dezember 2026"
         authorName="Martin Lang"
         tableOfContents={tableOfContents}
         relatedContent={["wissen:copilot-flex-routing-eu-verarbeitung", "wissen:copilot-betriebsrat", "training:eu-ai-act-pflichtschulung", "wissen:ki-schulung-mitarbeiter-pflicht", "wissen:copilot-unternehmensweit-einfuehren"]}
@@ -148,21 +148,23 @@ const CopilotSicherheit = () => {
           </CardContent>
         </Card>
 
-        {/* Update-Hinweis November 2026 */}
+        {/* Update-Hinweis Dezember 2026 */}
         <Card className="mb-8 border-l-4 border-l-blue-500 bg-blue-50/50 dark:bg-blue-950/20">
           <CardContent className="pt-6">
             <p className="text-sm font-semibold uppercase tracking-wide text-blue-700 dark:text-blue-400 mb-2">
-              Update im November 2026
+              Update vom 9. Dezember 2026
             </p>
             <p className="text-base leading-relaxed">
-              Microsoft kündigt an, dass die Anthropic-Modelle (Claude) in Copilot ab Anfang Dezember 2026 innerhalb
-              der EU-Datengrenze verarbeitet werden, Copilot Cowork eingeschlossen. Am 9. Dezember 2026 schaltet
-              Microsoft Claude für berechtigte Tenants in der EU und der EFTA standardmäßig für alle Nutzer ein, wenn
-              der Tenant bis dahin keine eigene Auswahl getroffen hat (Message Center MC1546438). Wer Claude bewusst
-              auf „Keine Benutzer“ gesetzt hat, behält diese Einstellung. Tenants, die Claude bisher nur in den
-              Microsoft-365-Apps zugelassen haben, werden auf „Alle Benutzer“ umgestellt. Die Hinweise zur
-              EU-Datengrenze im folgenden Text beschreiben den Stand vor dieser Umstellung. Was das für die Arbeit mit
-              Cowork bedeutet, steht im{" "}
+              Seit dem 9. Dezember 2026 verarbeitet Microsoft die Claude-Modelle Opus 5.5 und Sonnet 5.5 in Copilot
+              für berechtigte Tenants in der EU und der EFTA innerhalb der EU-Datengrenze. Voraussetzung ist, dass im
+              Microsoft 365 Admin Center nur die in der EU gehosteten Claude-Modelle freigegeben sind. Alle anderen
+              Claude-Modelle werden weiterhin außerhalb der EU-Datengrenze verarbeitet. Tenants ohne bisherige Auswahl
+              hat Microsoft am 9. Dezember auf „Alle Benutzer“ mit EU-Hosting umgestellt (Message Center MC1546438).
+              Wer Claude schon vorher freigegeben hatte, auch nur für die Microsoft-365-Apps, steht jetzt auf Modellen
+              innerhalb und außerhalb der EU und muss selbst umstellen. Wer Claude auf „Keine Benutzer“ gesetzt hat,
+              behält diese Einstellung. Ist Flex-Routing erlaubt, kann die Verarbeitung bei Lastspitzen die
+              EU-Datengrenze trotzdem verlassen. Die Hinweise zur EU-Datengrenze im folgenden Text beschreiben
+              teilweise noch den Stand vor dem 9. Dezember. Was das für die Arbeit mit Cowork bedeutet, steht im{" "}
               <Link to="/wissen/copilot-cowork-praxisleitfaden" className="text-primary hover:underline">
                 Praxisleitfaden zu Copilot Cowork
               </Link>

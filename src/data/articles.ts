@@ -36,7 +36,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-cowork-praxisleitfaden",
     badge: "Praxisguide",
     icon: "§",
-    lastUpdated: "26. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-11-26",
     publishTime: "09:00"
   },
@@ -91,7 +91,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-update-juni-2026",
     badge: "Copilot News",
     icon: "🔄",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-07-13",
     publishTime: "09:00"
   },
@@ -124,7 +124,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-cowork-abrechnung-copilot-credits",
     badge: "Lizenzen & Kosten",
     icon: "€",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-06-17",
     publishTime: "09:00"
   },
@@ -135,7 +135,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/microsoft-copilot-varianten-unterschiede",
     badge: "Grundlagen & Vergleich",
     icon: "≠",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-06-01",
     publishTime: "09:00"
   },
@@ -234,7 +234,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-in-excel-aktivieren",
     badge: "Microsoft 365 Copilot",
     icon: "⚡",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-04-08",
     publishTime: "09:00"
   },
@@ -245,7 +245,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-betriebsrat",
     badge: "Betriebsrat & KI",
     icon: "§",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-04-02",
     publishTime: "09:00"
   },
@@ -278,7 +278,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/claude-in-microsoft-copilot",
     badge: "Microsoft 365 Copilot",
     icon: "§",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2026-03-13",
     publishTime: "11:00",
     isDraft: false
@@ -567,7 +567,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-fuer-word",
     badge: "Anwendung",
     icon: "📝",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2025-12-10",
     publishTime: "09:00"
   },
@@ -578,7 +578,7 @@ export const ALL_ARTICLES: ArticleData[] = [
     link: "/wissen/copilot-sicherheit-datenschutz",
     badge: "Compliance",
     icon: "🔒",
-    lastUpdated: "24. Nov. 2026",
+    lastUpdated: "9. Dez. 2026",
     publishDate: "2025-12-05",
     publishTime: "09:00"
   },
