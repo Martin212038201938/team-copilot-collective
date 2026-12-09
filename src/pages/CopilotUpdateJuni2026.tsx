@@ -206,6 +206,11 @@ const CopilotUpdateJuni2026 = () => {
                   Copilot-Credits-Abrechnung
                 </Link>
                 .{" "}
+                Wie man Aufgaben an Cowork übergibt und die Ergebnisse prüft, trainieren wir in der{" "}
+                <Link to="/trainings/copilot-cowork-schulung" className="text-blue-700 dark:text-blue-400 hover:underline">
+                  Microsoft Copilot Cowork Schulung
+                </Link>
+                .{" "}
                 <a
                   href="https://learn.microsoft.com/microsoft-365/copilot/cowork/whats-new"
                   target="_blank"

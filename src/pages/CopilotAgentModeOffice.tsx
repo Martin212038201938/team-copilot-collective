@@ -410,6 +410,10 @@ const CopilotAgentModeOffice = () => {
               <Link to="/wissen/copilot-cowork-praxisleitfaden" className="text-primary hover:underline">
                 Praxisleitfaden zu Copilot Cowork
               </Link>
+              . Wie man mit Cowork arbeitet, trainieren wir in der{" "}
+              <Link to="/trainings/copilot-cowork-schulung" className="text-primary hover:underline">
+                Microsoft Copilot Cowork Schulung
+              </Link>
               .
             </p>
             <p>

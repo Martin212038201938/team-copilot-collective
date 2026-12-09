@@ -153,7 +153,8 @@ const CopilotVariantenUnterschiede = () => {
           "wissen:microsoft-copilot-lizenzen",
           "wissen:copilot-flex-routing-eu-verarbeitung",
           "wissen:copilot-agent-mode-word-excel-powerpoint",
-          "wissen:copilot-chat-free-pernod-ricard"
+          "wissen:copilot-chat-free-pernod-ricard",
+          "training:copilot-cowork-schulung"
         ]}
       >
         {/* Schnellantwort */}
@@ -458,7 +459,12 @@ const CopilotVariantenUnterschiede = () => {
               mehrstufige Aufgaben; und in Copilot Cowork, dem agentischen Modus, der eine Aufgabe über Outlook,
               Teams, Excel und SharePoint hinweg abarbeitet und am Ende ein fertiges Ergebnis liefert statt nur
               einen Entwurf. Microsoft stellt für unterschiedliche Aufgaben unterschiedliche Claude-Modelle bereit –
-              Sonnet für allgemeine Anfragen, Opus für strukturierte Aufgaben und tiefes Schlussfolgern.
+              Sonnet für allgemeine Anfragen, Opus für strukturierte Aufgaben und tiefes Schlussfolgern. Wer Cowork
+              im Team einsetzen will, findet in unserer{" "}
+              <Link to="/trainings/copilot-cowork-schulung" className="text-primary hover:underline">
+                Microsoft Copilot Cowork Schulung
+              </Link>{" "}
+              den Einstieg in diese Arbeitsweise.
             </p>
             <p>
               Die vierte Stufe, Copilot Studio, geht noch einen Schritt weiter: Hier baut man eigene Agenten, die

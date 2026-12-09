@@ -141,6 +141,7 @@ const CopilotCoworkAbrechnungCredits = () => {
         authorName="Martin Lang"
         tableOfContents={tableOfContents}
         relatedContent={[
+          "training:copilot-cowork-schulung",
           "wissen:claude-in-microsoft-copilot",
           "wissen:microsoft-365-e7-frontier-suite",
           "wissen:microsoft-copilot-lizenzen",

@@ -141,6 +141,7 @@ const CopilotClaudeIntegration = () => {
         authorName="Martin Lang"
         tableOfContents={tableOfContents}
         relatedContent={[
+          "training:copilot-cowork-schulung",
           "wissen:copilot-update-juli-2026",
           "wissen:copilot-cowork-abrechnung-copilot-credits",
           "wissen:microsoft-365-e7-frontier-suite",
@@ -386,10 +387,10 @@ const CopilotClaudeIntegration = () => {
         </section>
 
         <TrainingCTA
-          topic="Copilot-Grundlagen & Prompt-Design"
-          benefit="Egal welches Modell unter der Haube läuft – wer gut promptet, bekommt bessere Ergebnisse. Im Grundlagen-Training lernt Ihr Team den souveränen Umgang mit Copilot."
-          href="/trainings/copilot-grundlagen-prompt-design"
-          label="Training ansehen"
+          topic="Copilot Cowork im Arbeitsalltag"
+          benefit="Aufgaben an Cowork übergeben, laufende Arbeit steuern und Ergebnisse prüfen: In unserer Microsoft Copilot Cowork Schulung lernt Ihr Team in vier Stunden die Arbeitsweise, die Cowork verlangt."
+          href="/trainings/copilot-cowork-schulung"
+          label="Zum Cowork-Training"
         />
 
         {/* Warum nicht einfach weiter OpenAI? */}

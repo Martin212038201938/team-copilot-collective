@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import NichtKiGeneriert from "@/components/NichtKiGeneriert";
+import { setSessionTag } from "@/lib/analytics";
 import heroImage from "@/assets/copilot-training-koeln-nippes.webp";
 
 const Hero = () => {
@@ -23,6 +24,21 @@ const Hero = () => {
         {/* Centered headline section - Apple-inspired clean design */}
         <div className="text-center mb-10 sm:mb-16">
           <div className="max-w-4xl mx-auto">
+            {/* Störer: neues Cowork-Training */}
+            <Link
+              to="/trainings/copilot-cowork-schulung"
+              onClick={() => setSessionTag("home_stoerer_click", "/trainings/copilot-cowork-schulung")}
+              aria-label="Neues Training: Copilot Cowork im Arbeitsalltag"
+              className="group inline-flex items-center gap-2 sm:gap-3 mb-6 sm:mb-8 rounded-full border border-primary/40 bg-background/90 p-1 pr-3 sm:pr-4 shadow-md hover:border-primary hover:shadow-lg transition-all"
+            >
+              <span className="rounded-full bg-primary px-3 py-1 text-xs sm:text-sm font-semibold text-primary-foreground whitespace-nowrap">
+                Neues Training
+              </span>
+              <span className="text-sm sm:text-base font-medium text-foreground text-left">
+                Copilot Cowork im Arbeitsalltag
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform group-hover:translate-x-0.5" />
+            </Link>
             <h1 className="text-3xl sm:text-5xl lg:text-7xl font-semibold tracking-tight leading-[1.1]">
               <span className="text-foreground">
                 Fokussiert auf

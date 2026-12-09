@@ -7,6 +7,7 @@ import { getAuthor, getAuthorSchemaMarkup } from "@/data/authors";
 import AuthorBio from "@/components/AuthorBio";
 import { generateSchemaIds, generateWissenBreadcrumbItems } from "@/lib/schema";
 import { bookingClickToThankYou } from "@/lib/booking";
+import { setSessionTag } from "@/lib/analytics";
 
 const SLUG = "copilot-cowork-praxisleitfaden";
 const PAGE_TITLE = "Copilot Cowork: Die Zukunft der Arbeit beginnt JETZT";
@@ -352,6 +353,7 @@ const CopilotCoworkPraxisleitfaden = () => {
           </p>
           <Link
             to="/trainings/copilot-cowork-schulung"
+            onClick={() => setSessionTag("content_cta_click", "/trainings/copilot-cowork-schulung")}
             className="inline-flex items-center justify-center shrink-0 rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:bg-primary/90 transition-colors"
           >
             Zum Cowork-Training

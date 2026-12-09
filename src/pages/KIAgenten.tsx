@@ -139,7 +139,7 @@ const KIAgenten = () => {
         lastUpdated="24. November 2026"
         authorName="Martin Lang"
         tableOfContents={tableOfContents}
-        relatedContent={["wissen:copilot-studio", "wissen:copilot-agent-digitales-gedaechtnis", "training:copilot-studio-ki-agenten", "workshop:chatbot-workshop", "wissen:microsoft-365-e7-frontier-suite"]}
+        relatedContent={["wissen:copilot-studio", "wissen:copilot-agent-digitales-gedaechtnis", "training:copilot-studio-ki-agenten", "training:copilot-cowork-schulung", "workshop:chatbot-workshop", "wissen:microsoft-365-e7-frontier-suite"]}
       >
         <Card className="mb-8 border-2 border-orange-500/30 bg-gradient-to-br from-orange-500/5 to-amber-500/5">
           <CardHeader>
@@ -400,7 +400,11 @@ const KIAgenten = () => {
             <Link to="/wissen/copilot-cowork-praxisleitfaden" className="text-primary hover:underline">
               Praxisleitfaden zu Copilot Cowork
             </Link>{" "}
-            zeigt.
+            zeigt. Den praktischen Umgang damit trainieren wir in der{" "}
+            <Link to="/trainings/copilot-cowork-schulung" className="text-primary hover:underline">
+              Microsoft Copilot Cowork Schulung
+            </Link>
+            .
           </p>
 
           <div className="overflow-x-auto mb-6">
