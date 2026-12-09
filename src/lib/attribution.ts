@@ -6,9 +6,9 @@
  * mitsenden. Damit lassen sich Leads später als Offline-Conversions an Google Ads
  * und Microsoft Advertising zurückmelden.
  *
- * Consent: Gespeichert wird NUR, wenn "consent-ads-v1" === "granted". Ohne
- * Einwilligung (auch "noch keine Entscheidung") wird nichts geschrieben und ein
- * vorhandener Eintrag gelöscht. getAttribution() liefert dann nur leere Werte.
+ * Consent: Gespeichert wird NUR mit Einwilligung in die Kategorie "ads"
+ * (Marketing, src/lib/consent.ts). Ohne Einwilligung (auch "noch keine
+ * Entscheidung") wird nichts geschrieben und ein vorhandener Eintrag gelöscht. getAttribution() liefert dann nur leere Werte.
  *
  * Zuordnungslogik:
  *  - Erster erfasster Besuch legt den Eintrag an (First Click: Landingpage,
@@ -23,7 +23,7 @@
  * geschluckt und dürfen nie die Seite oder ein Formular stören.
  */
 
-import { getStoredAdsConsent } from "@/lib/ads";
+import { hasConsent } from "@/lib/consent";
 
 const STORAGE_KEY = "attribution-v1";
 const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
@@ -186,7 +186,7 @@ export function captureAttribution(): void {
     // sich bis dahin durch Navigation im Router geändert haben).
     if (!initialVisit) initialVisit = readVisit();
 
-    if (getStoredAdsConsent() !== "granted") {
+    if (!hasConsent("ads")) {
       clearAttribution();
       return;
     }
@@ -225,7 +225,7 @@ function deriveChannel(d: AttributionData): AttributionChannel {
 export function getAttribution(): AttributionPayload {
   const empty: AttributionPayload = { ...emptyData(), channel: "", consent: "denied" };
   try {
-    if (typeof window === "undefined" || getStoredAdsConsent() !== "granted") return empty;
+    if (typeof window === "undefined" || !hasConsent("ads")) return empty;
     const source: AttributionData | null = readStored() ?? initialVisit;
     if (!source) return { ...empty, consent: "granted" };
     const data = { ...emptyData() };
@@ -244,7 +244,7 @@ export function getAttribution(): AttributionPayload {
 export function trackBookingClickEvent(source?: string): void {
   try {
     if (typeof window === "undefined" || !window.gtag) return;
-    if (getStoredAdsConsent() !== "granted") return;
+    if (!hasConsent("ads")) return;
     const { consent: _consent, ...attribution } = getAttribution();
     const params: Record<string, string> = {};
     if (source) params.booking_source = source;

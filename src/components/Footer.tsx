@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { trackConversion } from "@/lib/analytics";
+import { openConsentSettings } from "@/lib/consent";
 
 const Footer = () => {
   return (
@@ -75,6 +76,7 @@ const Footer = () => {
             <Link to="/ueber-uns" className="hover:text-primary transition-colors">Über uns</Link>
             <Link to="/impressum" className="hover:text-primary transition-colors">Impressum</Link>
             <Link to="/datenschutz" className="hover:text-primary transition-colors">Datenschutz</Link>
+            <button type="button" onClick={openConsentSettings} className="hover:text-primary transition-colors">Cookie-Einstellungen</button>
             <Link to="/admin" className="hover:text-primary transition-colors">Admin Login</Link>
           </div>
         </div>

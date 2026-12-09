@@ -1,30 +1,21 @@
 import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
-import Clarity from "@microsoft/clarity";
 import App from "./App.tsx";
-import { initGoogleAds } from "./lib/ads";
+import { initConsent, onConsentChange } from "./lib/consent";
 import { captureAttribution } from "./lib/attribution";
 import "./index.css";
 
-// Microsoft Clarity initialisieren — Heatmaps, Session-Recordings, Conversion-Events.
-// Projekt-ID kommt aus Build-Env VITE_CLARITY_ID (GitHub Actions Secret).
-// Wenn nicht gesetzt: kein Tracking, kein Fehler — sicher in Dev/Preview.
-// Wir tracken NICHT während des react-snap-Pre-Rendering-Snapshots (kein Browser-User).
-const clarityId = import.meta.env.VITE_CLARITY_ID as string | undefined;
-if (clarityId && typeof navigator !== "undefined" && !/ReactSnap/i.test(navigator.userAgent)) {
-  try {
-    Clarity.init(clarityId);
-  } catch (err) {
-    console.debug("[clarity] Init-Fehler (ignoriert):", err);
-  }
-}
+// Consent zuerst: Microsoft Clarity, Google (gtag/GA4/Ads) und Microsoft UET
+// starten ausschließlich hier über src/lib/consent.ts — und nur, wenn eine
+// gespeicherte Einwilligung vorliegt. Ohne Entscheidung wird nichts geladen.
+// ReactSnap-Guard steckt in initConsent().
+initConsent();
 
-// Google Ads (Conversion-Tracking, Consent Mode v2) — No-Op ohne VITE_GOOGLE_ADS_ID.
-// Eigener ReactSnap-Guard in initGoogleAds().
-initGoogleAds();
-
-// Klick-IDs und Kampagnenparameter (gclid, msclkid, utm_*) erfassen, nur mit Einwilligung.
+// Klick-IDs und Kampagnenparameter (gclid, msclkid, utm_*) erfassen, nur mit
+// Marketing-Einwilligung. Nach jeder Consent-Änderung erneut (Einwilligung:
+// Einstieg nachträglich erfassen, Ablehnung: Eintrag löschen).
 captureAttribution();
+onConsentChange(() => captureAttribution());
 
 const container = document.getElementById("root")!;
 const app = (

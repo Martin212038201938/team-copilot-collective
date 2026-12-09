@@ -2,19 +2,20 @@
  * Analytics-Helper für copilotenschule.de
  *
  * Verwendete Tools:
- * - Microsoft Clarity (Heatmaps, Session-Recordings, Conversion-Events) — kostenlos, EU-Server
- *   Initialisierung in src/main.tsx via @microsoft/clarity npm-Package
+ * - Microsoft Clarity (Heatmaps, Session-Recordings, Conversion-Events)
+ *   Start NUR mit Einwilligung "Statistik" über src/lib/consent.ts (siehe src/lib/clarity.ts)
  * - AlwaysData Analytics (server-side Page-Views) — im Hosting inklusive, kein Code nötig
  * - Google Search Console (organic search) — separate Quelle
  *
  * Dokumentation Clarity-API: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-api
  *
- * Alle Aufrufe sind defensiv: Wenn Clarity nicht initialisiert ist (z.B. fehlende
- * Projekt-ID, Tracking-Blocker, react-snap-Snapshot), passieren sie still nichts.
+ * Alle Aufrufe sind defensiv: Ohne Einwilligung ist Clarity nicht geladen, dann
+ * passiert still nichts (es wird auch keine Clarity-Queue angelegt).
  */
 
 import Clarity from "@microsoft/clarity";
 import { trackAdsConversionForEvent } from "./ads";
+import { isClarityStarted } from "./clarity";
 
 /**
  * Trackt ein benanntes Conversion-Event in Clarity.
@@ -31,6 +32,7 @@ export function trackConversion(eventName: string, value?: string): void {
   // Google-Ads-Conversion (No-Op ohne VITE_GOOGLE_ADS_ID, Mapping in ads.ts) —
   // zentral hier, damit die Aufrufstellen in den Komponenten unverändert bleiben.
   trackAdsConversionForEvent(eventName);
+  if (!isClarityStarted()) return;
   try {
     Clarity.event(eventName);
     if (value !== undefined) {
@@ -55,6 +57,7 @@ export function trackConversion(eventName: string, value?: string): void {
  *   setSessionTag("training_interest", "eu-ai-act");
  */
 export function setSessionTag(key: string, value: string): void {
+  if (!isClarityStarted()) return;
   try {
     Clarity.setTag(key, value);
   } catch (err) {
@@ -75,6 +78,7 @@ export function setSessionTag(key: string, value: string): void {
  *   markConvertedSession("contact_form");
  */
 export function markConvertedSession(reason: string): void {
+  if (!isClarityStarted()) return;
   try {
     Clarity.upgrade(reason);
   } catch (err) {

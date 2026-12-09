@@ -1,6 +1,7 @@
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
+import { openConsentSettings } from "@/lib/consent";
 
 /**
  * Datenschutzerklärung nach DSGVO (Art. 13/14), BDSG, TDDDG.
@@ -8,7 +9,7 @@ import SEOHead from "@/components/SEOHead";
  * Pflichtangaben gem. § 5 TMG / § 2 DDG sind im Impressum (Impressum.tsx).
  * Diese Seite behandelt ausschließlich Datenschutz.
  *
- * Letzter Stand: 27.10.2026
+ * Letzter Stand: 09.12.2026
  * Wichtig: Diese Erklärung wurde nach bestem Wissen erstellt, ersetzt aber
  * keine anwaltliche Prüfung. Bei rechtlich kritischen Anwendungsfällen bitte
  * von Datenschutzanwalt/-anwältin gegenchecken lassen.
@@ -17,6 +18,9 @@ import SEOHead from "@/components/SEOHead";
  * den bestehenden Google-Tag (GT-WRFMDNVV, Consent Mode v2) aktiviert.
  * 18.09.2026: Abschnitt 6c (Microsoft Advertising UET) ergänzt.
  * 27.10.2026: Abschnitt 6d (Werbe-Klick-Kennungen und Kampagnenparameter) ergänzt.
+ * 09.12.2026: Consent-Umbau. Neuer Abschnitt 5 (Einwilligung, Cookie-Einstellungen,
+ *   localStorage consent-v2), Clarity jetzt Abschnitt 6 und nur mit Einwilligung,
+ *   Google/UET laden erst nach Zustimmung.
  */
 
 const SLUG = "datenschutz";
@@ -36,7 +40,7 @@ const Datenschutz = () => {
           <h1 className="text-5xl lg:text-7xl font-semibold tracking-tight leading-[1.1] mb-4">
             Datenschutzerklärung
           </h1>
-          <p className="text-muted-foreground mb-12">Stand: 27. Oktober 2026</p>
+          <p className="text-muted-foreground mb-12">Stand: 9. Dezember 2026</p>
 
           <div className="prose prose-slate max-w-none space-y-10">
             {/* ====================================================== */}
@@ -143,123 +147,141 @@ const Datenschutz = () => {
 
             {/* ====================================================== */}
             <section>
-              <h2 className="text-2xl font-bold mb-3">5. Microsoft Clarity (Webanalyse, Heatmaps, Session-Recordings)</h2>
+              <h2 className="text-2xl font-bold mb-3">5. Einwilligung, Cookie-Einstellungen und Speicherung Ihrer Auswahl</h2>
               <p>
-                Wir nutzen <strong>Microsoft Clarity</strong>, einen Dienst der Microsoft Ireland
-                Operations Limited, One Microsoft Place, South County Business Park, Leopardstown,
-                Dublin 18, Irland („Microsoft"). Mit Microsoft besteht ein Vertrag zur
-                Auftragsverarbeitung. Die Datenverarbeitung erfolgt soweit möglich in EU-Rechenzentren.
-                Die Einbindung von Clarity erfolgt über das offizielle{" "}
-                <code>@microsoft/clarity</code> npm-Package; das Tracking-Skript wird beim Laden
-                der Seite asynchron von <code>clarity.ms</code> nachgeladen.
-              </p>
-              <p>
-                <strong>Was Clarity erhebt:</strong>
+                Dienste, die Cookies setzen oder auf Ihr Endgerät zugreifen und dafür Ihre Einwilligung
+                brauchen, starten auf dieser Website erst, nachdem Sie zugestimmt haben. Vor Ihrer
+                Entscheidung wird keines der in den Abschnitten 6 bis 6d genannten Skripte geladen. Im
+                Banner können Sie mit einem Klick alles akzeptieren oder alles ablehnen oder unter
+                „Einstellungen“ getrennt entscheiden:
               </p>
               <ul className="list-disc pl-6 space-y-1">
-                <li>Mausbewegungen, Klicks, Scroll-Verhalten (Heatmaps)</li>
-                <li>Aggregierte Session-Aufzeichnungen (Eingaben in Formularfelder werden automatisch maskiert)</li>
-                <li>Aufgerufene URLs, Verweildauer, Klick-Pfade</li>
-                <li>Custom-Events bei Conversions: Versand eines Kontaktformulars, Klick auf E-Mail/Telefon, PDF-Download (siehe Abschnitt 6)</li>
-                <li>Anonymisierte IP-Adresse, Browser- und Geräteinformationen</li>
+                <li><strong>Statistik:</strong> Microsoft Clarity (Abschnitt 6) und Google Analytics 4 (Abschnitt 6b)</li>
+                <li><strong>Marketing:</strong> Google Ads (Abschnitt 6a), Microsoft Advertising (Abschnitt 6c) und das Speichern von Werbe-Klick-Kennungen (Abschnitt 6d)</li>
               </ul>
               <p>
-                <strong>Was Clarity ausdrücklich nicht erhebt:</strong> Inhalte von Eingabefeldern
-                (außer ausdrücklich freigeschaltet — bei uns nicht aktiviert), Passwörter, sensible
-                personenbezogene Daten.
+                <strong>Speicherung Ihrer Auswahl:</strong> Wenn Sie mindestens einer Kategorie
+                zustimmen, speichern wir Ihre Auswahl im lokalen Speicher Ihres Browsers
+                (localStorage, Schlüssel <code>consent-v2</code>) zusammen mit dem Zeitpunkt und einer
+                Versionsnummer. Diese Angaben verlassen Ihr Gerät nicht. Nach 12 Monaten fragen wir
+                erneut. Eine Ablehnung speichern wir nicht dauerhaft; der Banner erscheint deshalb beim
+                nächsten Aufruf der Website wieder. Ein älterer Eintrag unter dem Schlüssel{" "}
+                <code>consent-ads-v1</code> wird beim nächsten Speichern Ihrer Auswahl entfernt.
+                Rechtsgrundlage für diesen Eintrag ist §&nbsp;25 Abs.&nbsp;2 Nr.&nbsp;2 TDDDG sowie
+                Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (berechtigtes Interesse, Ihre Entscheidung
+                zu beachten und nachzuweisen).
               </p>
               <p>
-                <strong>Cookies und Geräte-Erkennung:</strong> Clarity setzt Cookies und kann
-                Geräte-Identifier verwenden, um wiederkehrende Besucher zu erkennen. Diese
-                Verarbeitung erfolgt nur bei Einwilligung über unser Consent-Management
-                (sofern verbaut) oder auf Basis von Art. 6 Abs. 1 lit. f DSGVO bei berechtigtem
-                Interesse an der Optimierung unseres Angebots. Hinweis: copilotenschule.de
-                betreibt Clarity derzeit ohne separate Cookie-Banner-Pflicht, weil keine
-                identifizierenden Daten an Dritte weitergegeben werden — eine Einwilligungspflicht
-                kann sich je nach Rechtsfortentwicklung ergeben.
+                <strong>Widerruf:</strong> Sie können Ihre Einwilligung jederzeit mit Wirkung für die
+                Zukunft widerrufen oder ändern, über den Link „Cookie-Einstellungen“ am Ende jeder
+                Seite oder hier:{" "}
+                <button
+                  type="button"
+                  onClick={openConsentSettings}
+                  className="text-primary underline hover:no-underline"
+                >
+                  Cookie-Einstellungen öffnen
+                </button>
+                . Beim Widerruf setzen wir die Einwilligungssignale der Dienste auf „abgelehnt“,
+                löschen die Cookies der betroffenen Dienste auf dieser Domain und laden die Seite
+                neu, damit keine bereits geladenen Skripte weiterlaufen.
+              </p>
+            </section>
+
+            {/* ====================================================== */}
+            <section>
+              <h2 className="text-2xl font-bold mb-3">6. Microsoft Clarity (Statistik, einwilligungsbasiert)</h2>
+              <p>
+                Mit Ihrer Einwilligung in die Kategorie „Statistik“ nutzen wir{" "}
+                <strong>Microsoft Clarity</strong>, einen Dienst der Microsoft Ireland Operations
+                Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18,
+                Irland („Microsoft“). Clarity zeigt uns, welche Seiten Besuchern weiterhelfen und wo
+                sie hängen bleiben, zum Beispiel weil ein Element nicht anklickbar ist oder ein
+                Abschnitt übersprungen wird. Danach verbessern wir unsere Inhalte.
               </p>
               <p>
-                <strong>Rechtsgrundlage:</strong> Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse
-                an der Optimierung der Nutzerfreundlichkeit), für identifizierende Cookies
-                zusätzlich Art. 6 Abs. 1 lit. a DSGVO (Einwilligung), § 25 Abs. 1 TDDDG.
+                Ohne Ihre Einwilligung wird das Clarity-Skript nicht geladen; es findet dann keine
+                Verarbeitung durch Clarity statt.
+              </p>
+              <p><strong>Was Clarity erhebt:</strong></p>
+              <ul className="list-disc pl-6 space-y-1">
+                <li>Mausbewegungen, Klicks und Scroll-Verhalten (Heatmaps)</li>
+                <li>Sitzungsaufzeichnungen als Nachbildung der Seitenansicht und Ihrer Interaktionen (kein Video)</li>
+                <li>Aufgerufene URLs, Verweildauer, Klickpfade, Herkunftsseite</li>
+                <li>Ereignisse bei Kontaktanfragen, Klicks auf E-Mail oder Telefon und PDF-Downloads (Liste siehe unten)</li>
+                <li>Browser, Betriebssystem, Gerätetyp und ungefähres Land</li>
+              </ul>
+              <p>
+                Ereignisse, die wir an Clarity melden: <code>contact_form_submit</code>,{" "}
+                <code>trainer_application_submit</code>, <code>konfigurator_submit</code>,{" "}
+                <code>mail_click</code>, <code>phone_click</code>, <code>pdf_download</code>. Sie
+                enthalten keine Formularinhalte.
               </p>
               <p>
-                <strong>Speicherdauer:</strong> Clarity speichert die erhobenen Daten gemäß
-                eigenen Aufbewahrungsfristen (üblicherweise 13 Monate). Details bei Microsoft.
+                <strong>Cookies:</strong> Clarity setzt mit Ihrer Einwilligung die Cookies{" "}
+                <code>_clck</code> (pseudonyme Clarity-Nutzerkennung und Einstellungen für diese
+                Website) und <code>_clsk</code> (fasst mehrere Seitenaufrufe zu einer Sitzung
+                zusammen). <code>_clck</code> bleibt bis zu 12 Monate gespeichert, <code>_clsk</code>{" "}
+                einen Tag (Prüfung im Browser am 9. Dezember 2026). Zusätzlich können Cookies auf
+                Domains von Microsoft gesetzt werden (u.&nbsp;a. <code>MUID</code>, <code>CLID</code>,{" "}
+                <code>ANONCHK</code>, <code>MR</code>, <code>SM</code>). Nur wenn Sie zusätzlich
+                „Marketing“ zustimmen, teilt Clarity Daten mit Microsoft Advertising.
               </p>
               <p>
-                <strong>Datenschutzhinweise von Microsoft:</strong>{" "}
+                <strong>Speicherdauer bei Microsoft:</strong> Laut Microsoft werden Daten zur
+                Wiedergabe von Sitzungsaufzeichnungen 30 Tage gespeichert, Klick- und Heatmap-Daten
+                sowie markierte Aufzeichnungen bis zu 9 Monate.
+              </p>
+              <p>
+                <strong>Rollenverteilung und Drittland:</strong> Microsoft verarbeitet die über
+                Clarity erhobenen Daten nach eigenen Angaben als eigener Verantwortlicher und nicht als
+                unser Auftragsverarbeiter; maßgeblich ist dafür die Microsoft-Datenschutzerklärung.
+                Laut Microsoft werden Clarity-Daten in Rechenzentren in den USA gespeichert und
+                verarbeitet. Microsoft ist unter dem EU-US Data Privacy Framework zertifiziert.
+              </p>
+              <p>
+                <strong>Rechtsgrundlage:</strong> Ihre Einwilligung nach Art.&nbsp;6 Abs.&nbsp;1
+                lit.&nbsp;a DSGVO und §&nbsp;25 Abs.&nbsp;1 TDDDG. Widerruf jederzeit über
+                „Cookie-Einstellungen“ (Abschnitt 5).
+              </p>
+              <p>
+                Weitere Informationen:{" "}
                 <a
                   href="https://privacy.microsoft.com/de-de/privacystatement"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-primary hover:underline"
                 >
-                  https://privacy.microsoft.com/de-de/privacystatement
+                  Microsoft-Datenschutzerklärung
                 </a>
-              </p>
-              <p>
-                <strong>Widerspruchsmöglichkeit:</strong> Sie können der Erhebung Ihrer Daten
-                durch Clarity widersprechen, indem Sie in Ihrem Browser den Do-Not-Track-Header
-                aktivieren, eine Tracking-Schutz-Browsererweiterung nutzen oder uns formlos an die
-                oben genannte E-Mail-Adresse schreiben. Wir entfernen Ihre Session-Daten dann.
+                .
               </p>
             </section>
 
             {/* ====================================================== */}
             <section>
-              <h2 className="text-2xl font-bold mb-3">6. Conversion-Tracking auf dieser Website</h2>
-              <p>
-                An folgenden Stellen lösen wir bei Erfolg einen anonymen Conversion-Event aus,
-                der über Microsoft Clarity (Abschnitt 5) erfasst wird:
-              </p>
-              <ul className="list-disc pl-6 space-y-1">
-                <li>Erfolgreicher Versand eines Kontaktformulars (Event: <code>contact_form_submit</code>)</li>
-                <li>Erfolgreicher Versand einer Trainer-Bewerbung (Event: <code>trainer_application_submit</code>)</li>
-                <li>Erfolgreicher Versand des Trainings-Konfigurators (Event: <code>konfigurator_submit</code>)</li>
-                <li>Klick auf eine E-Mail-Adresse zum Kontaktieren (Event: <code>mail_click</code>)</li>
-                <li>Klick auf eine Telefonnummer zum Anrufen (Event: <code>phone_click</code>)</li>
-                <li>Download einer PDF-Datei (Event: <code>pdf_download</code>)</li>
-              </ul>
-              <p>
-                Diese Events enthalten <strong>keine personenbezogenen Daten</strong> über die
-                Information hinaus, dass ein bestimmter Browser eine bestimmte Aktion ausgeführt hat.
-                Sie dienen ausschließlich der aggregierten Auswertung, welche Seiten unserer Website
-                zu Kontaktanfragen führen.
-              </p>
-            </section>
-
-            {/* ====================================================== */}
-            <section>
-              <h2 className="text-2xl font-bold mb-3">6a. Google Ads Conversion-Tracking (einwilligungsbasiert)</h2>
+              <h2 className="text-2xl font-bold mb-3">6a. Google Ads Conversion-Tracking (Marketing, einwilligungsbasiert)</h2>
               <p>
                 Wir schalten Werbeanzeigen über Google Ads (Google Ireland Limited, Gordon House,
                 Barrow Street, Dublin 4, Irland). Um zu messen, ob unsere Anzeigen zu Anfragen führen,
-                setzen wir das Google-Ads-Conversion-Tracking mit dem sogenannten
-                <strong> Consent Mode v2</strong> ein.
+                nutzen wir das Google-Ads-Conversion-Tracking mit dem Consent Mode v2 von Google.
               </p>
               <p>
-                <strong>Ohne Ihre Einwilligung</strong> werden keine Werbe-Cookies gesetzt und keine
-                gerätebezogenen Kennungen gespeichert. Google erhält in diesem Fall lediglich
-                cookielose, aggregierte Signale ohne Personenbezug (Conversion-Modellierung).
+                <strong>Ohne Ihre Einwilligung</strong> in „Marketing“ wird das Google-Ads-Tag nicht
+                ausgeführt. Haben Sie weder „Statistik“ noch „Marketing“ zugestimmt, lädt unsere
+                Website überhaupt kein Google-Skript, und es werden keine Daten an Google übermittelt.
               </p>
               <p>
-                <strong>Mit Ihrer Einwilligung</strong> (über den Cookie-Banner) setzt Google Cookies,
-                um Anzeigenklicks mit Aktionen auf unserer Website (z.&nbsp;B. dem Versand eines
-                Kontaktformulars) zu verknüpfen. Rechtsgrundlage ist Ihre Einwilligung nach
-                Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO sowie §&nbsp;25 Abs.&nbsp;1 TDDDG. Dabei kann
-                eine Übermittlung von Daten in die USA stattfinden; Google ist unter dem
-                EU-US Data Privacy Framework zertifiziert.
+                <strong>Mit Ihrer Einwilligung</strong> setzt Google Cookies (z.&nbsp;B.{" "}
+                <code>_gcl_au</code>), um Anzeigenklicks mit Aktionen auf unserer Website (z.&nbsp;B.
+                dem Aufruf der Bestätigungsseite nach einer Anfrage) zu verknüpfen. Rechtsgrundlage
+                ist Ihre Einwilligung nach Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO sowie §&nbsp;25
+                Abs.&nbsp;1 TDDDG. Dabei kann eine Übermittlung von Daten in die USA stattfinden;
+                Google ist unter dem EU-US Data Privacy Framework zertifiziert.
               </p>
               <p>
-                <strong>Widerruf:</strong> Sie können Ihre Entscheidung jederzeit ändern, indem Sie die
-                im Browser gespeicherte Auswahl löschen (Website-Daten/localStorage dieser Domain
-                entfernen) — beim nächsten Besuch erscheint der Banner erneut. Ihre Einwilligung wird
-                lokal in Ihrem Browser gespeichert (Schlüssel <code>consent-ads-v1</code>), nicht auf
-                unseren Servern.
-              </p>
-              <p>
-                Weitere Informationen: {" "}
+                <strong>Widerruf:</strong> jederzeit über „Cookie-Einstellungen“ (Abschnitt 5).
+                Weitere Informationen:{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
                   Google-Datenschutzerklärung
                 </a>
@@ -269,44 +291,32 @@ const Datenschutz = () => {
 
             {/* ====================================================== */}
             <section>
-              <h2 className="text-2xl font-bold mb-3">6b. Google Analytics 4 (einwilligungsbasiert)</h2>
+              <h2 className="text-2xl font-bold mb-3">6b. Google Analytics 4 (Statistik, einwilligungsbasiert)</h2>
               <p>
-                Zusätzlich zum Conversion-Tracking (Abschnitt 6a) nutzen wir{" "}
-                <strong>Google Analytics 4 (GA4)</strong>, einen Webanalysedienst der Google Ireland
-                Limited, Gordon House, Barrow Street, Dublin 4, Irland. Beide Dienste laufen über
-                denselben Google-Tag und denselben Cookie-Banner — es gibt keine separate
-                Einwilligung für Analytics.
+                Mit Ihrer Einwilligung in „Statistik“ nutzen wir <strong>Google Analytics 4
+                (GA4)</strong>, einen Webanalysedienst der Google Ireland Limited, Gordon House, Barrow
+                Street, Dublin 4, Irland. Ohne diese Einwilligung wird GA4 nicht konfiguriert und
+                setzt keine Cookies.
               </p>
               <p>
-                <strong>Ohne Ihre Einwilligung</strong> wird GA4 nicht aktiv: Es werden keine
-                Analyse-Cookies gesetzt und keine Nutzungsdaten an Google übermittelt (Consent
-                Mode v2, Signal <code>analytics_storage: denied</code>).
+                <strong>Mit Ihrer Einwilligung</strong> setzt GA4 Cookies (z.&nbsp;B.{" "}
+                <code>_ga</code>, <code>_ga_&lt;ID&gt;</code>) und erhebt pseudonymisierte
+                Nutzungsdaten (z.&nbsp;B. besuchte Seiten, Verweildauer, grobe Standort- und
+                Geräteinformationen, Herkunft des Zugriffs). GA4 speichert die IP-Adresse nach
+                Angaben von Google nicht: Sie wird nur kurzzeitig zur groben Standortbestimmung
+                verwendet und anschließend verworfen. Rechtsgrundlage ist Ihre Einwilligung nach
+                Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO sowie §&nbsp;25 Abs.&nbsp;1 TDDDG. Dabei kann
+                eine Übermittlung von Daten in die USA stattfinden; Google ist unter dem EU-US Data
+                Privacy Framework zertifiziert.
               </p>
               <p>
-                <strong>Mit Ihrer Einwilligung</strong> (über den Cookie-Banner) setzt GA4 Cookies
-                und erhebt pseudonymisierte Nutzungsdaten (z. B. besuchte Seiten, Verweildauer,
-                grobe Standort- und Geräteinformationen, Herkunft des Zugriffs), um zu verstehen,
-                wie unsere Website genutzt wird. GA4 speichert die IP-Adresse konzeptionell nicht:
-                Sie wird von Google nur kurzzeitig zur groben Standortbestimmung verwendet und
-                anschließend verworfen, bevor Daten protokolliert werden. Rechtsgrundlage ist Ihre
-                Einwilligung nach Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;a DSGVO sowie §&nbsp;25 Abs.&nbsp;1
-                TDDDG. Dabei kann eine Übermittlung von Daten in die USA stattfinden; Google ist
-                unter dem EU-US Data Privacy Framework zertifiziert.
+                Aufbewahrungsdauer in GA4: Ereignisdaten werden nach 2 Monaten gelöscht, Daten auf
+                Nutzerebene nach 14 Monaten ohne neue Aktivität. Google-Signale (Verknüpfung mit
+                angemeldeten Google-Konten) sind deaktiviert.
               </p>
               <p>
-                In den GA4-Kontoeinstellungen sollten die Aufbewahrungsdauer der Nutzungsdaten auf
-                das datenschutzfreundliche Minimum begrenzt und Google Signals (Verknüpfung mit
-                personenbezogenen Google-Konten) deaktiviert bleiben. <em>Hinweis: Diese Einstellungen
-                werden im Google-Analytics-Konto vorgenommen, nicht im Website-Code — bitte im
-                GA4-Adminbereich prüfen/bestätigen.</em>
-              </p>
-              <p>
-                <strong>Widerruf:</strong> wie in Abschnitt 6a beschrieben — Ihre Entscheidung gilt
-                gemeinsam für Google Ads und GA4 und wird lokal in Ihrem Browser gespeichert
-                (Schlüssel <code>consent-ads-v1</code>), nicht auf unseren Servern.
-              </p>
-              <p>
-                Weitere Informationen: {" "}
+                <strong>Widerruf:</strong> jederzeit über „Cookie-Einstellungen“ (Abschnitt 5).
+                Weitere Informationen:{" "}
                 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
                   Google-Datenschutzerklärung
                 </a>
@@ -320,21 +330,21 @@ const Datenschutz = () => {
 
             {/* ====================================================== */}
             <section>
-              <h2 className="text-2xl font-bold mb-3">6c. Microsoft Advertising Conversion-Tracking (einwilligungsbasiert)</h2>
+              <h2 className="text-2xl font-bold mb-3">6c. Microsoft Advertising Conversion-Tracking (Marketing, einwilligungsbasiert)</h2>
               <p>
                 Wir schalten Werbeanzeigen über Microsoft Advertising (Microsoft Ireland Operations
                 Limited, One Microsoft Place, South County Business Park, Leopardstown, Dublin 18,
-                Irland). Um zu messen, ob unsere Anzeigen zu Anfragen führen, setzen wir das
-                Conversion-Tracking <strong>Universal Event Tracking (UET)</strong> mit dem
-                Einwilligungsmodus von Microsoft ein. Der Dienst läuft über denselben Cookie-Banner
-                wie Google Ads und Google Analytics.
+                Irland). Um zu messen, ob unsere Anzeigen zu Anfragen führen, nutzen wir{" "}
+                <strong>Universal Event Tracking (UET)</strong>.
               </p>
               <p>
-                <strong>Ohne Ihre Einwilligung</strong> gilt das Signal{" "}
-                <code>ad_storage: denied</code>. Microsoft speichert dann keine Werbe-Kennungen auf
-                Ihrem Gerät; technisch können lediglich Cookies mit Platzhalterwerten ohne
-                Kennung angelegt werden. Übermittelt werden eingeschränkte Signale (z.&nbsp;B.
-                aufgerufene Seite), die Microsoft nicht zur Wiedererkennung einzelner Nutzer verwendet.
+                <strong>Ohne Ihre Einwilligung</strong> in „Marketing“ wird das UET-Skript nicht
+                geladen; es werden keine Daten an Microsoft Advertising übermittelt.
+              </p>
+              <p>
+                Das UET-Tag lädt mit Ihrer Marketing-Einwilligung zusätzlich Microsoft Clarity, das
+                Microsoft Advertising für die Messung von Conversions nutzt (u.&nbsp;a. Terminbuchung,
+                Absenden eines Formulars). Für diese Verarbeitung gilt Abschnitt 6 entsprechend.
               </p>
               <p>
                 <strong>Mit Ihrer Einwilligung</strong> setzt Microsoft Cookies (u.&nbsp;a.{" "}
@@ -346,12 +356,8 @@ const Datenschutz = () => {
                 zertifiziert.
               </p>
               <p>
-                <strong>Widerruf:</strong> wie in Abschnitt 6a beschrieben — Ihre Entscheidung gilt
-                gemeinsam für Google Ads, Google Analytics 4 und Microsoft Advertising und wird lokal
-                in Ihrem Browser gespeichert (Schlüssel <code>consent-ads-v1</code>).
-              </p>
-              <p>
-                Weitere Informationen: {" "}
+                <strong>Widerruf:</strong> jederzeit über „Cookie-Einstellungen“ (Abschnitt 5).
+                Weitere Informationen:{" "}
                 <a href="https://privacy.microsoft.com/de-de/privacystatement" target="_blank" rel="noopener noreferrer" className="underline hover:text-primary">
                   Microsoft-Datenschutzerklärung
                 </a>
@@ -361,7 +367,7 @@ const Datenschutz = () => {
 
             {/* ====================================================== */}
             <section>
-              <h2 className="text-2xl font-bold mb-3">6d. Werbe-Klick-Kennungen und Kampagnenparameter (einwilligungsbasiert)</h2>
+              <h2 className="text-2xl font-bold mb-3">6d. Werbe-Klick-Kennungen und Kampagnenparameter (Marketing, einwilligungsbasiert)</h2>
               <p>
                 Wenn Sie über eine Anzeige bei Google Ads oder Microsoft Advertising auf unsere
                 Website gelangen, enthält die aufgerufene Adresse in der Regel eine Klick-Kennung
@@ -372,7 +378,7 @@ const Datenschutz = () => {
                 Sie zuerst aufgerufen haben und von welcher Domain Sie gekommen sind.
               </p>
               <p>
-                <strong>Nur mit Ihrer Einwilligung</strong> (über den Cookie-Banner) speichern wir
+                <strong>Nur mit Ihrer Einwilligung</strong> in „Marketing“ speichern wir
                 diese Angaben für 90 Tage in Ihrem Browser (localStorage, Schlüssel{" "}
                 <code>attribution-v1</code>). Ohne Einwilligung wird nichts gespeichert; ein
                 vorhandener Eintrag wird gelöscht. Wenn Sie die Website-Daten dieser Domain in
@@ -393,9 +399,8 @@ const Datenschutz = () => {
                 Abschnitt 7 beschrieben.
               </p>
               <p>
-                <strong>Widerruf:</strong> wie in Abschnitt 6a beschrieben. Ihre Entscheidung gilt
-                gemeinsam für alle Werbe- und Analysedienste und wird lokal in Ihrem Browser
-                gespeichert (Schlüssel <code>consent-ads-v1</code>).
+                <strong>Widerruf:</strong> jederzeit über „Cookie-Einstellungen“ (Abschnitt 5). Beim
+                Widerruf der Kategorie „Marketing“ löschen wir den Eintrag <code>attribution-v1</code>.
               </p>
             </section>
 
@@ -470,13 +475,18 @@ const Datenschutz = () => {
                   lit. f DSGVO.
                 </li>
                 <li>
-                  <strong>Microsoft Clarity</strong> (siehe Abschnitt 5) kann Cookies und ähnliche
-                  Geräte-Erkennungs-Mechanismen einsetzen.
+                  <strong>Einwilligungsspeicher</strong> <code>consent-v2</code> (localStorage, siehe
+                  Abschnitt 5): Ihre Auswahl im Cookie-Banner, 12 Monate.
                 </li>
                 <li>
-                  <strong>Google Ads, Google Analytics 4 und Microsoft Advertising</strong> (siehe
-                  Abschnitte 6a bis 6c) setzen Werbe- und Analyse-Cookies mit Kennung ausschließlich
-                  nach Ihrer Einwilligung über den Cookie-Banner.
+                  <strong>Statistik</strong> (nur mit Einwilligung): Microsoft Clarity{" "}
+                  (<code>_clck</code>, <code>_clsk</code>, Abschnitt 6) und Google Analytics 4{" "}
+                  (<code>_ga</code>, <code>_ga_&lt;ID&gt;</code>, Abschnitt 6b).
+                </li>
+                <li>
+                  <strong>Marketing</strong> (nur mit Einwilligung): Google Ads (<code>_gcl_au</code>,
+                  Abschnitt 6a), Microsoft Advertising (<code>_uetsid</code>, <code>_uetvid</code>,
+                  Abschnitt 6c) und der Browser-Eintrag <code>attribution-v1</code> (Abschnitt 6d).
                   Rechtsgrundlage: Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG.
                 </li>
               </ul>
@@ -551,7 +561,7 @@ const Datenschutz = () => {
             <section>
               <h2 className="text-2xl font-bold mb-3">13. Aktualität und Änderungen dieser Datenschutzerklärung</h2>
               <p>
-                Diese Datenschutzerklärung hat den Stand vom <strong>27. Oktober 2026</strong>.
+                Diese Datenschutzerklärung hat den Stand vom <strong>9. Dezember 2026</strong>.
                 Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher
                 bzw. behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu
                 ändern. Die jeweils aktuelle Version ist stets unter{" "}
