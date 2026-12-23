@@ -196,6 +196,7 @@ const staticPages = [
   { loc: '/trainer-werden',         lastmod: gitLastModified('src/pages/BecomeTrainer.tsx'),        changefreq: 'monthly', priority: 0.6 },
   { loc: '/training-konfigurator',  lastmod: gitLastModified('src/pages/TrainingKonfigurator.tsx'), changefreq: 'monthly', priority: 0.8 },
   { loc: '/impressum',              lastmod: gitLastModified('src/pages/Impressum.tsx'),            changefreq: 'yearly',  priority: 0.3 },
+  { loc: '/agb',                    lastmod: gitLastModified('src/pages/AGB.tsx'),            changefreq: 'yearly',  priority: 0.3 },
   { loc: '/datenschutz',            lastmod: gitLastModified('src/pages/Datenschutz.tsx'),          changefreq: 'yearly',  priority: 0.3 },
 ];
 

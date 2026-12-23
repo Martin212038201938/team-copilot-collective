@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SEOHead from "@/components/SEOHead";
@@ -128,8 +129,11 @@ const Impressum = () => {
                 in seinem Angebot verweist, nicht ständig auf Veränderungen, die eine Verantwortlichkeit neu begründen 
                 könnten. Wenn er feststellt oder von anderen darauf hingewiesen wird, dass ein konkretes Angebot, zu 
                 dem er einen Link bereitgestellt hat, eine zivil- oder strafrechtliche Verantwortlichkeit auslöst, 
-                wird er den Verweis auf dieses Angebot aufheben. Bitte beachten Sie die AGB mit Stand vom 11.11.2016, 
-                die Grundlage jeder Dienstleistung bzw. Lieferung sind.
+                wird er den Verweis auf dieses Angebot aufheben.
+              </p>
+              <p className="mt-4">
+                Grundlage unserer Leistungen sind unsere{" "}
+                <Link to="/agb" className="text-primary hover:underline">Allgemeinen Geschäftsbedingungen</Link>.
               </p>
             </section>
 

@@ -60,6 +60,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://copilotenschule.de/agb</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://copilotenschule.de/datenschutz</loc>
     <lastmod>2026-10-27</lastmod>
     <changefreq>yearly</changefreq>
