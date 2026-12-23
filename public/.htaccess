@@ -60,7 +60,6 @@ RewriteRule ^trainings/preis/?$ /trainings [R=301,L]
 
 RewriteRule ^betreute-it-leistungen/?$ /trainings [R=301,L]
 RewriteRule ^unsere-angebote/?$ /trainings [R=301,L]
-RewriteRule ^agb/?$ /impressum [R=301,L]
 
 # ============================================
 # 301 REDIRECTS: Wissensseiten-Konsolidierung unter /wissen/
