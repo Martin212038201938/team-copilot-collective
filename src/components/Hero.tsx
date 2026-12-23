@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import NichtKiGeneriert from "@/components/NichtKiGeneriert";
-import SantaHat from "@/components/SantaHat";
 import { setSessionTag } from "@/lib/analytics";
 import heroImage from "@/assets/copilot-training-koeln-nippes.webp";
 
@@ -108,11 +107,8 @@ const Hero = () => {
                 className="w-full h-auto transition-transform duration-700 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-primary/30 via-transparent to-transparent group-hover:from-primary/40 transition-all duration-500" />
-              <NichtKiGeneriert className="top-12 sm:top-14" />
+              <NichtKiGeneriert />
             </Link>
-
-            {/* Weihnachtsmütze auf der rechten oberen Ecke des Fotos (saisonal, Dez 2026) */}
-            <SantaHat className="-top-8 -right-4 sm:-top-12 sm:-right-6 w-20 sm:w-28 rotate-[14deg]" />
 
             {/* Decorative elements - versteckt auf sehr kleinen Screens */}
             <div className="hidden sm:block absolute -bottom-6 -right-6 w-32 h-32 bg-accent/20 rounded-full blur-2xl animate-pulse-slow" />
