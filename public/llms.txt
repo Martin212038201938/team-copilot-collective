@@ -65,7 +65,7 @@ Hinweise zur Einordnung:
   ist der Gruppenpreis geteilt durch 12 und sinkt bei voller Gruppe nicht weiter.
 - Bei Präsenztrainings kommt eine Reisekostenpauschale von 350 € je Reisetag hinzu.
   Bei reinen Online-Trainings entfällt sie.
-- Weitere Formate (Lernreisen, Train-the-Trainer, Copilot Studio, Ausbildung zum
+- Weitere Formate (Train-the-Trainer, Copilot Studio, Ausbildung zum
   KI-unterstützten Wissensarbeiter, Betriebsrats-Module) werden individuell kalkuliert.
   Angebot über https://copilotenschule.de/kontakt oder den Training-Konfigurator.
 
@@ -101,7 +101,7 @@ strukturierte Daten (schema.org Course/Offer): https://copilotenschule.de/traini
 - Copilot Hackathon – Innovation durch Wettbewerb
 - Keynote: Copilot in der Arbeitswelt
 - Copilot Launch Eventtag
-- 6-Wochen Copilot-Lernreise: Das Potenzial des Copiloten in den 365-Apps voll nutzen
+- Copilot-Lernreise (12 Stunden über mehrere Wochen, bis 12 Personen; Kick-off 4 Stunden + 4 × 2 Stunden online oder 6 × 2 Stunden online): Grundlagen, Prompting und EU AI Act, Outlook und Teams, Excel, Word und PowerPoint, Agents – https://copilotenschule.de/trainings/copilot-lernreise
 
 ## Wissensbereich (Fachartikel)
 

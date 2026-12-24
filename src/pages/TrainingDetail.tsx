@@ -16,6 +16,7 @@ import { generateTrainingDetailSchema } from "@/lib/schema";
 import TrainingFactBox from "@/components/TrainingFactBox";
 import BookingProcess from "@/components/BookingProcess";
 import TrainingReviews from "@/components/TrainingReviews";
+import LearningJourney from "@/components/LearningJourney";
 
 /** Renders a string that may contain markdown-style links [text](/path) as React Router Links */
 const RichText = ({ text }: { text: string }) => {
@@ -93,6 +94,19 @@ const TrainingDetail = () => {
     );
   };
 
+  const factBox = (
+    <TrainingFactBox
+      format={training.format}
+      duration={training.duration}
+      audience={training.audienceShort}
+      level={training.level}
+      prerequisites={training.prerequisites}
+      groupSize={training.groupSize}
+      certificate={training.certificate}
+      priceLine={priceLine}
+    />
+  );
+
   // B4 (2026-07-22): Schema kommt zentral aus lib/schema.ts – eine Quelle der
   // Wahrheit statt Doppelpflege (Regeln B1/B2/B6/B7 sind dort dokumentiert).
   const schema = generateTrainingDetailSchema(training);
@@ -110,7 +124,7 @@ const TrainingDetail = () => {
 
       <main className="pt-24">
         {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-b from-muted/30 to-background relative overflow-hidden">
+        <section className={`${training.learningJourney ? "pt-16 pb-4" : "py-16"} bg-gradient-to-b from-muted/30 to-background relative overflow-hidden`}>
           <div className="absolute top-0 right-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
           <div className="absolute bottom-0 left-0 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
 
@@ -179,18 +193,9 @@ const TrainingDetail = () => {
                 {training.description}
               </p>
 
-              {/* B7: "Auf einen Blick"-Faktenbox – sichtbare, extrahierbare Kernfakten,
-                  seit 14.08.2026 inkl. Preiszeile (siehe TrainingFactBox) */}
-              <TrainingFactBox
-                format={training.format}
-                duration={training.duration}
-                audience={training.audienceShort}
-                level={training.level}
-                prerequisites={training.prerequisites}
-                groupSize={training.groupSize}
-                certificate={training.certificate}
-                priceLine={priceLine}
-              />
+              {/* B7: "Auf einen Blick"-Faktenbox – sichtbare, extrahierbare Kernfakten.
+                  Bei Trainings mit Ablaufgrafik steht sie erst unter der Grafik. */}
+              {!training.learningJourney && factBox}
             </div>
           </div>
         </section>
@@ -227,27 +232,37 @@ const TrainingDetail = () => {
           </section>
         )}
 
-        {/* Inhalte Section */}
-        <section className="py-16 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="max-w-4xl">
-              {/* h2 - Unterüberschrift */}
-              <h2 className="text-3xl font-bold mb-8">
-                {training.featuresTitle ?? "Inhalte und Lernziele"}
-              </h2>
+        {/* Ablaufgrafik mit den Inhalten je Einheit (optional, z. B. Lernreise) */}
+        {training.learningJourney && (
+          <>
+            <LearningJourney {...training.learningJourney} />
+            <div className="container mx-auto px-4 pb-16">{factBox}</div>
+          </>
+        )}
 
-              {/* Features Liste - ohne JavaScript sichtbar */}
-              <ul className="space-y-4">
-                {training.features.map((feature, index) => (
-                  <li key={index} className="flex items-start gap-3">
-                    <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
-                    <span className="text-lg">{renderFeature(feature)}</span>
-                  </li>
-                ))}
-              </ul>
+        {/* Inhalte Section – entfällt, wenn die Inhalte in der Ablaufgrafik stehen */}
+        {training.features.length > 0 && (
+          <section className="py-16 bg-background">
+            <div className="container mx-auto px-4">
+              <div className="max-w-4xl">
+                {/* h2 - Unterüberschrift */}
+                <h2 className="text-3xl font-bold mb-8">
+                  {training.featuresTitle ?? "Inhalte und Lernziele"}
+                </h2>
+
+                {/* Features Liste - ohne JavaScript sichtbar */}
+                <ul className="space-y-4">
+                  {training.features.map((feature, index) => (
+                    <li key={index} className="flex items-start gap-3">
+                      <CheckCircle2 className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                      <span className="text-lg">{renderFeature(feature)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        )}
 
         {/* Zielgruppe Section */}
         {training.targetAudience && training.targetAudience.length > 0 && (
@@ -466,6 +481,9 @@ const TrainingDetail = () => {
                     </div>
                   ))}
                 </div>
+                {training.bookingFormatsNote && (
+                  <p className="mt-8 text-lg leading-relaxed"><RichText text={training.bookingFormatsNote} /></p>
+                )}
               </div>
             </div>
           </section>

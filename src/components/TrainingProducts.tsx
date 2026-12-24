@@ -48,10 +48,10 @@ const products = [
     meta: "1 Tag · für Power User",
   },
   {
-    title: "Copilot Online-Kurs in 6 Wochen",
+    title: "Copilot Online-Kurs über mehrere Wochen",
     href: "/trainings/copilot-lernreise",
     text: "Die Lernreise: jede Woche ein neuer Anwendungsfall, dazwischen Praxisaufgaben im eigenen Alltag.",
-    meta: "6 × 2 Stunden live online",
+    meta: "Kick-off + 4 × 2 Stunden oder 6 × 2 Stunden online",
   },
   {
     title: "Copilot in Excel für Controlling und Buchhaltung",

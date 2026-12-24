@@ -24,6 +24,15 @@ export interface BookingFormat {
   price?: number;       // Gruppenpreis dieser Variante in EUR – maschinenlesbar als eigenes Offer je CourseInstance (optional, nur wo gepflegt)
 }
 
+// Stationen einer Lernreise (23.12.2026): sichtbar als Ablaufgrafik (LearningJourney),
+// zusätzlich als syllabusSections im Course-Schema. Eine Quelle für beides.
+export interface JourneyStop {
+  title: string;        // z.B. "Kick-off"
+  meta: string;         // sichtbarer Umfang, z.B. "Live-Online · 2 Stunden"
+  durationISO: string;  // ISO 8601 fürs Schema (Syllabus.timeRequired)
+  text: string;
+}
+
 export interface TrainingFAQ {
   question: string;
   answer: string;
@@ -78,6 +87,7 @@ export interface Training {
     unitLabel?: string;  // Default "pro Teilnehmer"
     note?: string;       // z.B. "inkl. Zertifikat."
   };
+  bookingFormatsNote?: string; // Hinweis unter den Varianten, Markdown-Links erlaubt
   bookingFormats?: BookingFormat[]; // Varianten für Abschnitt "Formate und Buchungsvarianten" + Schema
   // Echter Preis pro Person für Trainings, die (auch) als offenes Seminar mit
   // buchbaren Einzelplätzen laufen – aktuell nur Train-the-Trainer. Wird als
@@ -107,6 +117,13 @@ export interface Training {
   };
   // Querverweise auf weitere Formate (Titel/Dauer kommen aus den Datenquellen)
   crossLinks?: { workshops?: string[]; trainings?: string[] };
+  // Ablaufgrafik mit den Inhalten je Einheit – ersetzt auf der Seite die features-Liste
+  learningJourney?: {
+    title: string;
+    intro: string;
+    stops: JourneyStop[];
+    variantNote?: string;  // wie sich die Stationen auf die Buchungsvarianten verteilen
+  };
 }
 
 // Alle Trainingsmodule mit SEO-optimierten Slugs
@@ -181,7 +198,7 @@ export const trainings: Training[] = [
       "Recherche-Aufgaben, die bisher 30-60 Minuten dauerten, erledigen Sie in unter 10 Minuten",
       "Texterstellung (E-Mails, Berichte, Zusammenfassungen) wird 3-5x schneller bei gleichbleibender Qualität",
       "Die Hemmschwelle gegenüber KI sinkt – Mitarbeiter nutzen Copilot eigenständig im Alltag",
-      "Der spätere Umstieg auf Microsoft 365 Copilot (bezahlte Version) gelingt deutlich schneller: Das Kickoff muss nicht wiederholt werden – die [Lernreise-Module des Praxis-Trainings](/trainings/microsoft-365-copilot-praxis) setzen direkt darauf auf und trainieren den Copilot-Umgang in den Office-Apps"
+      "Der spätere Umstieg auf Microsoft 365 Copilot (bezahlte Version) gelingt deutlich schneller: Das Kickoff muss nicht wiederholt werden – die Online-Termine der [Copilot-Lernreise](/trainings/copilot-lernreise) setzen direkt darauf auf und trainieren den Copilot-Umgang in den Office-Apps"
     ],
     metaTitle: "Copilot Grundlagen Training – Prompt Design & KI-Kompetenz | copilotenschule.de",
     metaDescription: "Lernen Sie effektives Prompt Engineering für Microsoft Copilot. Einsteiger-Training für KI-Assistenten: Prompts formulieren, Outputs bewerten, produktiv arbeiten.",
@@ -209,7 +226,7 @@ export const trainings: Training[] = [
       },
       {
         question: "Wir starten ohne Lizenzen – müssen wir das Training nach dem Umstieg auf Microsoft 365 Copilot wiederholen?",
-        answer: "Nein. Das Grundlagen-Kickoff vermittelt Prompt-Kompetenz, das kritische Bewerten von KI-Antworten und die EU-AI-Act-Pflichtinhalte – all das gilt unabhängig von der Lizenz und muss nicht erneut durchgeführt werden. Beim Umstieg auf Microsoft 365 Copilot setzen Ihre Teams direkt darauf auf: Die Lernreise-Module des Praxis-Trainings bringen die User aufs nächste Level, weil dort der Copilot-Umgang direkt in Word, Excel, PowerPoint, Outlook und Teams geübt und erarbeitet wird."
+        answer: "Nein. Das Grundlagen-Kickoff vermittelt Prompt-Kompetenz, das kritische Bewerten von KI-Antworten und die EU-AI-Act-Pflichtinhalte – all das gilt unabhängig von der Lizenz und muss nicht erneut durchgeführt werden. Beim Umstieg auf Microsoft 365 Copilot setzen Ihre Teams direkt darauf auf: Die Online-Termine der [Copilot-Lernreise](/trainings/copilot-lernreise) bringen die User aufs nächste Level, weil dort der Copilot-Umgang direkt in Word, Excel, PowerPoint, Outlook und Teams geübt und erarbeitet wird."
       }
     ]
   },
@@ -221,7 +238,7 @@ export const trainings: Training[] = [
     },
     icon: Brain,
     title: "Microsoft 365 Copilot in der Praxis: Word, Excel, PowerPoint, Outlook & Teams",
-    duration: "Ganztag | 2-tägig | Online-Lernreise (6–8 h) | Kickoff (4 h) + Online-Lernreise (4 × 2 h)",
+    duration: "Ganztag (7 h) | 2-tägig (2 × 7 h)",
     durationISO: "PT7H",
     description: "Praxisorientiertes Training für Copilot-Lizenzinhaber: Sie lernen, wie Sie Microsoft 365 Copilot direkt in Ihren Office-Anwendungen einsetzen – von der Dokumenterstellung in Word über Datenanalyse in Excel bis zur Meeting-Zusammenfassung in Teams. Mit echten Arbeitsszenarien und direkt anwendbaren Workflows.",
     features: [
@@ -244,14 +261,6 @@ export const trainings: Training[] = [
     groupSize: "bis 12 Teilnehmende",
     bookingFormats: [
       {
-        name: "Kickoff (4 Stunden) + Online-Lernreise (4 × 2 Stunden)",
-        modes: ["blended", "online"],
-        durationISO: "PT12H",
-        workload: "4-Stunden-Kickoff, danach 4 Module à 2 Stunden über mehrere Wochen",
-        badge: "Meistverkauft",
-        description: "Unser meistgebuchtes Format: gemeinsamer Kickoff in Präsenz oder online, danach vier Online-Module à 2 Stunden – Momentum zum Start, nachhaltiger Transfer über mehrere Wochen."
-      },
-      {
         name: "Ganztag (7 Stunden)",
         modes: ["onsite", "online"],
         durationISO: "PT7H",
@@ -262,14 +271,9 @@ export const trainings: Training[] = [
         modes: ["onsite", "online"],
         durationISO: "P2D",
         description: "Mehr Tiefe und mehr eigene Use Cases – ideal, wenn das Team Copilot intensiv verankern soll."
-      },
-      {
-        name: "Online-Lernreise (6–8 Stunden, Module à 2 Stunden)",
-        modes: ["online"],
-        workload: "3–4 Sessions à 2 Stunden über mehrere Wochen",
-        description: "Wöchentliche Sessions mit Praxisphasen dazwischen – für nachhaltigen Transfer in den Alltag."
       }
     ],
+    bookingFormatsNote: "Sie möchten das Training lieber über mehrere Wochen verteilen? Dafür gibt es die [Copilot-Lernreise](/trainings/copilot-lernreise): zwölf Stunden mit Kick-off und vier Online-Terminen oder komplett online in sechs Terminen.",
     targetAudience: [
       "Wissensarbeiter mit bestehender Copilot-Lizenz, die das volle Potenzial der Office-Integration ausschöpfen wollen",
       "Führungskräfte, die Meetings effizienter gestalten und Entscheidungsvorlagen schneller erstellen möchten",
@@ -601,36 +605,78 @@ export const trainings: Training[] = [
     slug: "copilot-lernreise",
     icon: GraduationCap,
     title: "Copilot Lernreise: Das Potenzial des Copiloten in den 365-Apps voll nutzen",
-    duration: "6 × 2 Stunden online über 6 Wochen",
+    duration: "Kick-off (4 h) + 4 × 2 h online | 6 × 2 h online",
     durationISO: "PT12H",
-    description: "Begleitete Lernreise für nachhaltigen Kompetenzaufbau: In 6 wöchentlichen Online-Sessions à 2 Stunden lernen Sie, das Potenzial von Microsoft Copilot in Word, Excel, PowerPoint, Outlook und Teams voll zu nutzen – mit Theorie, Live-Demos und praktischen Übungen, die sehr nahe an Ihren täglichen Szenarien sind. Jede Session bringt einen neuen Use Case, den Sie direkt in Ihrem Arbeitsalltag umsetzen. Ideal für Teams, die Copilot schrittweise und nachhaltig in ihre Arbeit integrieren wollen.",
-    features: [
-      "Copilot Grundlagen: Interface, erste Prompts, Erwartungsmanagement – z. B. E-Mail-Zusammenfassungen",
-      "Copilot in Word: Dokumente erstellen, überarbeiten, zusammenfassen – z. B. Protokoll aus Meeting-Notizen",
-      "Copilot in Excel: Datenanalyse, Formeln, Visualisierungen – z. B. Monatsbericht automatisieren",
-      "Copilot in PowerPoint: Präsentationen erstellen und optimieren – z. B. Pitch-Deck aus einem Briefing",
-      "Copilot in Outlook: E-Mail-Produktivität steigern – z. B. wiederkehrende Status-Mails automatisieren",
-      "Copilot in Teams: Meetings zusammenfassen, Chat produktiv nutzen – z. B. Meeting-Follow-ups automatisieren",
-      "Advanced Prompting: Komplexe Anfragen, Verkettung, Custom Instructions – Aufbau der persönlichen Prompt-Bibliothek",
-      "Copilot Agenten und Copilot Studio: Eigene Agenten anlegen und Teilschritte der täglichen Arbeit automatisieren",
-      "Integration & Workflow: Alles zusammenführen – individueller End-to-End-Workflow für den eigenen Arbeitsalltag",
-      "Praktische Übungen in jeder Session – sehr nahe an den täglichen Szenarien der Teilnehmenden",
-      "Zwischen den Sessions: Praxisaufgaben, Peer-Learning, Support via Teams-Kanal"
-    ],
+    description: "Die Copilot-Lernreise der Copilotenschule verteilt zwölf Stunden Training auf mehrere Wochen: als Kick-off mit vier Online-Terminen oder komplett online in sechs Terminen. Dazwischen probieren die Teilnehmenden das Gelernte aus und bringen ihre Fragen in den nächsten Termin mit.",
+    // Inhalte stehen in learningJourney (eine Quelle für Grafik und Schema)
+    features: [],
+    learningJourney: {
+      title: "So läuft die Copilot-Lernreise ab",
+      intro: "Fünf Stationen, zusammen zwölf Stunden, höchstens zwölf Personen je Gruppe. Geübt wird an einem Praxisfall, den wir mitbringen, inklusive aller Übungsdateien.",
+      stops: [
+        {
+          title: "Kick-off: Grundlagen, Prompting und EU AI Act",
+          meta: "4 Stunden · am Stück oder als 2 × 2 Stunden online",
+          durationISO: "PT4H",
+          text: "Der Einstieg in die KI-unterstützte Büroarbeit mit Microsoft 365. Die Teilnehmenden erfahren, was Copilot im Arbeitsalltag bringt, auf welche Daten er zugreift und wie gutes Prompt Engineering funktioniert. Dazu kommen Grounding und Kontext in Microsoft 365, Qualitätssicherung, der Umgang mit Halluzinationen sowie Compliance und Sicherheit. Alle erhalten das Zertifikat „Geschult gemäß EU AI Act“."
+        },
+        {
+          title: "Copilot in Outlook und Teams",
+          meta: "Live-Online · 2 Stunden",
+          durationISO: "PT2H",
+          text: "In Outlook erstellen die Teilnehmenden E-Mail-Entwürfe, ordnen ihr Postfach und bereiten Meeting-Follow-ups vor. In Teams fassen sie Besprechungen zusammen, ziehen Aktionspunkte heraus und durchsuchen Chats gezielt. Aus Transkripten entstehen Protokolle nach einem eigenen Berichtsschema. Die Teilnehmenden sehen auch, wie man aus Transkripten und Agents ein zweites digitales Gedächtnis aufbaut."
+        },
+        {
+          title: "Copilot in Excel",
+          meta: "Live-Online · 2 Stunden",
+          durationISO: "PT2H",
+          text: "Drei Arten, mit Copilot in Excel zu arbeiten. Erstens Daten befragen: Anomalien suchen und Erkenntnisse gewinnen. Zweitens Daten bearbeiten: auch große Datensätze bereinigen, Analysen und Grafiken erstellen lassen. Drittens Formeln: Copilot erzeugt und erklärt sie, die Teilnehmenden prüfen sie. Geübt wird mit Zahlenbeispielen und an einem Projektmanagement-Beispiel."
+        },
+        {
+          title: "Copilot in Word und PowerPoint",
+          meta: "Live-Online · 2 Stunden",
+          durationISO: "PT2H",
+          text: "In Word arbeiten die Teilnehmenden im Pairing-Modus mit Copilot. So entstehen redaktionell saubere Texte, die vor dem Versand geprüft sind. In PowerPoint erzeugt Copilot in mehreren Schritten Präsentationen im Corporate Design der Firma. Das Ziel sind Folien, die man direkt zeigen und verschicken kann."
+        },
+        {
+          title: "Agents: wiederkehrende Aufgaben automatisieren",
+          meta: "Live-Online · 2 Stunden",
+          durationISO: "PT2H",
+          text: "Die letzte Einheit führt in Agents zur individuellen Automatisierung ein. Die Teilnehmenden lernen, wiederkehrende Aufgaben als Agent zu beschreiben, und arbeiten dabei mit Copilot-Notebooks und Projektverzeichnissen."
+        }
+      ],
+      variantNote: "Beide Varianten haben dieselben Inhalte und denselben Umfang. Mit Kick-off startet die Gruppe mit vier Stunden am Stück, vor Ort oder online, danach folgen vier Online-Termine. In der reinen Online-Variante verteilen sich die Kick-off-Themen auf die ersten beiden von sechs Terminen."
+    },
+    // Gruppenpreise nur im Schema, nicht sichtbar (Regel seit 30.09.2026)
+    visiblePrice: {
+      perPerson: 383,
+      perGroup: 4600,
+    },
     tiers: ["paid"],
     popular: true,
     questionLead: "Gibt es ein Copilot-Training, das über mehrere Wochen geht – für nachhaltigen Kompetenzaufbau statt Tagesschulung?",
-    prerequisites: "Microsoft 365 Copilot-Lizenz erforderlich. Keine Vorkenntnisse nötig – die Lernreise startet bei den Grundlagen.",
-    format: "Live-Online",
+    prerequisites: "Microsoft 365 Copilot Volllizenz. Keine Vorkenntnisse nötig. Für Teams, die mit Copilot Chat ohne Microsoft 365 Copilot Volllizenz arbeiten, gibt es eine eigene Variante.",
+    format: "Kick-off vor Ort oder online, danach live online; alternativ komplett live online",
     level: "Einsteiger bis Fortgeschrittene",
     audienceShort: "Teams, die Copilot nachhaltig im Arbeitsalltag verankern wollen",
     groupSize: "maximal 12 Teilnehmende, ideal bis 8",
+    certificate: "Zertifikat „Geschult gemäß EU AI Act“",
     bookingFormats: [
       {
-        name: "Lernreise (6 wöchentliche Online-Sessions à 2 Stunden)",
+        name: "Kick-off (4 Stunden) + 4 Online-Termine à 2 Stunden",
+        modes: ["blended", "online"],
+        durationISO: "PT12H",
+        workload: "4 Stunden Kick-off, danach 4 × 2 Stunden über mehrere Wochen",
+        price: 4600,
+        description: "Gemeinsamer Auftakt vor Ort oder online, danach vier Online-Termine zu Outlook und Teams, Excel, Word und PowerPoint sowie Agents."
+      },
+      {
+        name: "6 Online-Termine à 2 Stunden",
         modes: ["online"],
+        durationISO: "PT12H",
         workload: "2 Stunden pro Woche über 6 Wochen",
-        description: "Jede Session ein Schwerpunkt und ein Use Case für den eigenen Arbeitsalltag – mit Support-Kanal zwischen den Sessions."
+        price: 4800,
+        description: "Komplett live online, kein Termin länger als zwei Stunden. Passt für verteilte Teams und volle Kalender."
       }
     ],
     targetAudience: [
@@ -640,22 +686,21 @@ export const trainings: Training[] = [
       "Führungskräfte, die messbare Verhaltensänderung statt nur Wissensvermittlung erreichen möchten"
     ],
     learningOutcomes: [
-      "Sie beherrschen nach der Lernreise alle relevanten Copilot-Funktionen in Word, Excel, PowerPoint, Outlook und Teams",
-      "Sie haben in jeder Session einen konkreten Use Case aus Ihrem echten Arbeitsalltag umgesetzt und verfestigt",
-      "Sie verfügen über eine persönliche Prompt-Bibliothek und einen individuellen End-to-End-Workflow",
-      "Sie legen eigene Copilot Agenten an und automatisieren mit Copilot Studio erste Teilschritte Ihrer Arbeit",
-      "Sie können Kollegen eigenständig unterstützen, weil Sie die häufigsten Probleme bereits selbst gelöst haben"
+      "Sie setzen Copilot in Outlook, Teams, Excel, Word und PowerPoint sicher für typische Büroaufgaben ein",
+      "Sie formulieren Prompts mit passendem Kontext und wissen, auf welche Daten Copilot in Microsoft 365 zugreift",
+      "Sie prüfen Copilot-Ergebnisse auf Fehler und Halluzinationen, bevor Sie sie weitergeben",
+      "Sie erstellen Protokolle aus Transkripten, bereinigen Datensätze in Excel und erzeugen Präsentationen im Corporate Design",
+      "Sie beschreiben wiederkehrende Aufgaben als Agent und arbeiten mit Copilot-Notebooks"
     ],
     businessImpact: [
-      "Nachhaltigkeit: 87% der Teilnehmer nutzen Copilot auch 3 Monate nach der Lernreise aktiv – vs. 30% bei Tagesschulungen",
-      "Jede Session bringt einen direkt anwendbaren Workflow – der Produktivitätsgewinn beginnt ab der ersten Woche",
-      "Praktische Übungen sehr nahe an den täglichen Szenarien – das Gelernte greift ohne Umweg im echten Arbeitsalltag",
-      "Erste eigene Copilot Agenten und Copilot-Studio-Automatisierungen entstehen bereits während der Lernreise",
+      "Jeder Termin bringt einen direkt anwendbaren Workflow – der Produktivitätsgewinn beginnt ab der ersten Woche",
+      "Praxisnahe Übungen – das Gelernte greift ohne Umweg im Arbeitsalltag",
+      "Erste eigene Copilot Agents entstehen bereits während der Lernreise",
       "Der Betreuungsaufwand für IT und Helpdesk sinkt, weil Teilnehmer lernen, Probleme selbst zu lösen",
-      "Die Lernreise ist mit Sessions von jeweils 2 Stunden minimal invasiv – kein ganzer Arbeitstag geht verloren"
+      "Kein ganzer Arbeitstag fällt aus: Die Online-Termine dauern 2 Stunden, der Kick-off höchstens einen halben Tag"
     ],
-    metaTitle: "Copilot Lernreise – 6 Wochen, 6 × 2 h online | copilotenschule.de",
-    metaDescription: "Copilot-Lernreise: 6 Online-Sessions à 2 Stunden über 6 Wochen. So nutzen Ihre Teams das Potenzial von Copilot in Word, Excel, Outlook & Co. voll.",
+    metaTitle: "Copilot Lernreise: 12 Stunden über mehrere Wochen | copilotenschule.de",
+    metaDescription: "Copilot-Lernreise für Teams: Kick-off plus 4 Online-Termine oder 6 × 2 Stunden online. Outlook, Teams, Excel, Word, PowerPoint und Agents, bis 12 Personen.",
     keywords: ["Copilot Lernreise", "Copilot 6 Wochen", "nachhaltiges KI-Training", "Copilot Blended Learning", "Copilot Kompetenzaufbau"],
     faqs: [
       {
@@ -664,11 +709,11 @@ export const trainings: Training[] = [
       },
       {
         question: "Gibt es Copilot-Training, das über mehrere Wochen geht statt an einem Tag?",
-        answer: "Ja, eine Lernreise über 6 Wochen mit sechs wöchentlichen 2-Stunden-Sessions online ist ideal für nachhaltigen Kompetenzaufbau. Jede Session ein neuer Schwerpunkt (Word, Excel, PowerPoint bis hin zu Copilot Agenten), jede Session ein praktischer Use Case zum Umsetzen. Zwischen den Sessions: echte Anwendung, Peer Learning, Support-Kanal für Fragen. So wird KI-Kompetenz zur dauerhaften Fähigkeit."
+        answer: "Ja. Die Copilot-Lernreise der Copilotenschule umfasst zwölf Stunden, verteilt auf mehrere Wochen, für Gruppen bis zwölf Personen. Buchbar ist sie als vierstündiger Kick-off mit vier Online-Terminen à 2 Stunden oder als sechs Online-Termine à 2 Stunden. Auf dem Plan stehen Grundlagen, Prompting und EU AI Act, danach Outlook und Teams, Excel, Word und PowerPoint und zum Schluss Agents. Zwischen den Terminen wenden die Teilnehmenden das Gelernte im Alltag an, für Fragen gibt es einen Support-Kanal."
       },
       {
         question: "Wie viel Zeit müssen meine Mitarbeiter für eine Copilot-Lernreise einplanen?",
-        answer: "2 Stunden pro Woche für die Live-Session – das ist die Zeit, die im Kalender steht. Die Use Cases setzen die Teilnehmenden direkt in ihrer täglichen Arbeit um; die praktischen Übungen sind bewusst so gewählt, dass sie sehr nahe an den echten Arbeitsszenarien liegen. So lässt sich die Lernreise gut in den Arbeitsalltag integrieren – anders als ein Ganztags-Workshop, der den Kalender blockiert."
+        answer: "Zwölf Stunden Live-Training insgesamt. In der Variante mit Kick-off sind das ein halber Tag zum Start und danach vier Online-Termine à 2 Stunden, in der reinen Online-Variante sechs Wochen lang 2 Stunden pro Woche. Dazwischen probieren die Teilnehmenden das Gelernte bei ihrer normalen Arbeit aus. Die Copilotenschule stimmt die Termine vorab mit Ihnen ab, damit sie in den Kalender der Gruppe passen."
       },
       {
         question: "Was unterscheidet eine Lernreise von einem kompakten Workshop?",

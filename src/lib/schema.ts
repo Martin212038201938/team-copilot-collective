@@ -314,6 +314,7 @@ export const generateKnowledgePageSchema = (
  * - B6: image – individuelles Trainingsbild oder DEFAULT_COURSE_IMAGE.
  * - B7: je Buchungsvariante (bookingFormats) eine eigene CourseInstance;
  *   sichtbares Zertifikat als educationalCredentialAwarded.
+ * - Lernreise (23.12.2026): learningJourney.stops als syllabusSections.
  */
 export const generateTrainingDetailSchema = (training: Training) => {
   const ids = generateSchemaIds(training.slug, "trainings");
@@ -407,6 +408,17 @@ export const generateTrainingDetailSchema = (training: Training) => {
     "teaches": training.learningOutcomes
       ? training.learningOutcomes.join(", ")
       : training.features.slice(0, 5).join(", "),
+    ...(training.learningJourney
+      ? {
+          "syllabusSections": training.learningJourney.stops.map((stop, index) => ({
+            "@type": "Syllabus",
+            "position": index + 1,
+            "name": stop.title,
+            "description": stop.text,
+            "timeRequired": stop.durationISO
+          }))
+        }
+      : {}),
     ...(training.prerequisites ? { "coursePrerequisites": training.prerequisites } : {}),
     ...(training.certificate ? { "educationalCredentialAwarded": training.certificate } : {}),
     "educationalLevel": training.tiers.includes("free") ? "Beginner" : "Intermediate",
